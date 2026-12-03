@@ -1,0 +1,205 @@
+/* parent-payments.component.css */
+
+.pay-dashboard-card-borderless {
+  border: none;
+  border-radius: 16px;
+}
+
+.pay-card-purple {
+  background-color: #E9EAFF;
+}
+
+.pay-card-blue {
+  background-color: #EBF3F9;
+}
+
+.pay-card-green {
+  background-color: #EFFFE0;
+}
+
+.pay-icon-wrapper-purple {
+  background-color: #D3CDFC;
+  color: #8B95FF;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.pay-icon-wrapper-blue {
+  background-color: #D0E9FD;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.pay-icon-wrapper-green {
+  background-color: #DAFCBA;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+.pay-value-text {
+  font-size: 26px;
+  color: #2E2E48;
+  font-family: "inter",sans-serif;
+}
+
+.pay-value-text-date {
+  font-size: 24px;
+  color: #1A1F45;
+}
+
+.pay-label-text {
+  font-size: 14px;
+  color: #53636B;
+}
+
+.pay-filter-card {
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+}
+
+.pay-tab-link-active {
+  color: #F68B1F;
+  border-bottom: 2px solid #F68B1F;
+  font-size: 14px;
+}
+
+.pay-tab-link {
+  font-size: 14px;
+}
+
+.pay-dropdown-btn {
+  border-color: #E5E7EB;
+  border-radius: 6px;
+  padding: 6px 16px;
+}
+
+.pay-table-card {
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.pay-table-wrapper {
+  color: #1A1F45;
+  margin-bottom: 0;
+}
+
+.pay-table-header-row {
+  border-bottom: 1px solid #F3F4F6;
+}
+
+.pay-table-th {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.pay-table-row {
+  border-bottom: 1px solid #F8F9FA;
+}
+
+.pay-td-text {
+  font-size: 14px;
+}
+
+.pay-table-header-row th{
+  font-size: 14px;
+  letter-spacing: -0.5px;
+  color: #6F767E;
+  background-color: #F9FAFB80;
+  padding: 20px 30px;
+  white-space: nowrap;
+}
+.pay-table-wrapper td{
+   padding: 20px 30px;
+   white-space: nowrap;
+   vertical-align: middle;
+}
+
+
+.pay-badge-pending {
+ background-color: #FFFCEB;
+  color: #FFD900;
+    font-weight: 600;
+  padding: 10px 16px;
+  font-size: 12px;
+  border: 1px solid #FFD900;
+  display: inline-block;
+  border-radius: 6px;
+  width: 80px;
+}
+
+.pay-badge-overdue {
+  background-color: #FFE6E6;
+  color: #FF1A1A;
+   font-weight: 600;
+  padding: 10px 16px;
+  font-size: 12px;
+  display: inline-block;
+  border-radius: 6px;
+  border: 1px solid #FF1A1A;
+   width: 80px;
+}
+
+.pay-badge-paid {
+  background-color: #DCFCE7;
+  color: #15803D;
+  font-weight: 600;
+  padding: 10px 16px;
+  font-size: 12px;
+  display: inline-block;
+  border-radius: 6px;
+    border: 1px solid #15803D;
+     width: 80px;
+}
+
+.pay-btn-paynow {
+  background-color: #F68B1F;
+  border-color: #F68B1F;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 6px 20px;
+  width: 140px;
+}
+
+.pay-btn-paynow:hover {
+  background-color: #e07a16;
+}
+
+.pay-btn-receipt {
+  color: #F68B1F;
+  border-color: #F68B1F;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 6px 16px;
+  /* width: 140px; */
+}
+
+.pay-btn-receipt:hover {
+  background-color: #F68B1F;
+  color: white;
+}
+
+.pay-pagination-text {
+  font-size: 14px;
+}
+
+.pay-pagination-icon {
+  font-size: 12px;
+}
+
+.pay-page-btn-active {
+  background-color: #F68B1F;
+  color: white;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+}
+
+.pay-page-btn {
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+}

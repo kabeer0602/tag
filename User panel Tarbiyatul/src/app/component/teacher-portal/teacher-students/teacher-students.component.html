@@ -1,0 +1,168 @@
+<div class="ct_px_28 profile-container pb-5 pt-3">
+
+
+
+  <div class="mb-4 pt-2">
+    <h4 class="mb-1 ct_fs_20 ct_fw_600 ct_ff_inter" style="color: #000;">Students</h4>
+    <p class="text-muted mb-0" style="font-size: 16px;">View your assigned students and access their basic information.
+    </p>
+  </div>
+
+
+  <div class="d-flex justify-content-between align-items-center mt-3 ct_flex_col_575 gap-sm-5 gap-3">
+    <!-- Search -->
+    <div class="search-box w-100">
+      <div class="input-group position-relative">
+        <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+          class="form-control ct_input ps-5" placeholder="Search by name, roll no, email...">
+        <i class="fas fa-search ct_show_left" style="color: #6b6b6b;"></i>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="dropdown ct_w_100_575">
+      <button class="btn filter-dropdown dropdown-toggle ct_w_100_575 d-flex align-items-center justify-content-between"
+        type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="d-flex align-items-center">
+          <svg class="me-2" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12.5833 0.5H0.5L4.30145 5.25183C4.53787 5.54733 4.66667 5.9145 4.66667 6.293V11.75C4.66667 12.2102 5.03975 12.5833 5.5 12.5833H7.58333C8.04358 12.5833 8.41667 12.2102 8.41667 11.75V6.293C8.41667 5.9145 8.5455 5.54733 8.78192 5.25183L12.5833 0.5Z"
+              stroke="#919EAB" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          {{ selectedGrade }}
+        </span>
+        <svg class="ms-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 9L12 15L6 9" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          </path>
+        </svg>
+      </button>
+      <ul class="dropdown-menu">
+        <li *ngFor="let grade of gradeOptions">
+          <a class="dropdown-item cursor-pointer" [class.active]="selectedGrade === grade"
+            (click)="selectGrade(grade)">{{ grade }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Alert / Error message -->
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3 mb-0" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div class="table-responsive ct_custom_table mt-4">
+    <table class="table align-middle dash-table mb-0">
+      <thead>
+        <tr>
+          <th>S.NO</th>
+          <th>ROLL NO.</th>
+          <th>PROFILE</th>
+          <th>STUDENT NAME</th>
+          <th>GRADE</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loading skeleton / spinner -->
+        <tr *ngIf="isLoading">
+          <td colspan="6" class="text-center py-5">
+            <div class="spinner-border text-warning" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 mb-0 text-muted">Loading students...</p>
+          </td>
+        </tr>
+
+        <!-- Empty state -->
+        <tr *ngIf="!isLoading && students.length === 0">
+          <td colspan="6" class="text-center py-5 text-muted">
+            <i class="fa-regular fa-user fs-2 mb-2 d-block"></i>
+            No students found matching your criteria.
+          </td>
+        </tr>
+
+        <!-- Students List -->
+        <tr *ngFor="let student of paginatedStudents; let i = index">
+          <td>
+            <span class="ct_text_dark">{{ startIndex + i }}</span>
+          </td>
+          <td>
+            <span class="ct_text_dark">{{ student.rollNo || student.rollNumber || '-' }}</span>
+          </td>
+          <td>
+            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#profileModal"
+              (click)="openImg(student)">
+              <img #stdImg [src]="getAvatarUrl(student.avatar)" (error)="stdImg.src='assets/img/placeholder.jpg'"
+                alt="Avatar" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;" />
+            </a>
+          </td>
+          <td>
+            <span class="fw-medium">{{ student.name || (student.firstName + ' ' + (student.lastName || '')) }}</span>
+          </td>
+          <td>
+            <span class="badge bg-light text-dark border px-2 py-1">{{ student.grade || '-' }}</span>
+          </td>
+          <td>
+            <button class="btn btn-link p-0 text-decoration-none" style="color: #3B82F6;"
+              (click)="viewDetails(student.id)" title="View Student Details">
+              <i class="fa-regular fa-eye fs-5"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="mt-4" style="border-top: 1px solid #E0C0AF4D;">
+  <div class="d-flex justify-content-between align-items-center text-muted flex-wrap gap-2"
+    style="font-size: 14px; margin-bottom: 24px;">
+    <span class="ct_text_dark">Showing {{ startIndex }}-{{ endIndex }} of {{ totalStudents }} students</span>
+    <div class="d-flex gap-2" *ngIf="totalPages > 1">
+      <button
+        class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)" style="width: 32px; height: 32px;">
+        <i class="fa-solid fa-angle-left"></i>
+      </button>
+
+      <button *ngFor="let page of totalPagesArray"
+        class="btn btn-sm d-flex align-items-center justify-content-center border-0"
+        [style.background-color]="currentPage === page ? '#9C5100' : 'white'" [class.text-white]="currentPage === page"
+        [class.text-muted]="currentPage !== page" [class.shadow-sm]="currentPage !== page" (click)="goToPage(page)"
+        style="width: 32px; height: 32px;">
+        {{ page }}
+      </button>
+
+      <button
+        class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)" style="width: 32px; height: 32px;">
+        <i class="fa-solid fa-angle-right"></i>
+      </button>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <!-- Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+
+        <div class="modal-header border-0">
+          <h1 class="modal-title ct_fs_20 ct_fw_600 ct_ff_inter" id="staticBackdropLabel"> Image Preview</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-0 mx-3 mb-3" style="background-color: #f5f5f5; border-radius: 4px;">
+          <img [src]="imgUrl" class="w-100 object-fit-contain" style="height: 400px;">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

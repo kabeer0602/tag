@@ -1,0 +1,138 @@
+<div class="ct_px_28 mt-4">
+  <div class="progress-banner">
+    <div class="banner-content">
+      <h2 class="banner-title">Weekly Progress</h2>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" [style.width.%]="progressPercentage"></div>
+        </div>
+      </div>
+      <div class="banner-footer-text">
+        <span class="left-text">You've Completed {{ progressPercentage }}% Of This Week's Tasks.</span>
+        <span class="right-text">Keep going!</span>
+      </div>
+    </div>
+    <!-- Sparkles decorative graphics on the right -->
+    <div class="banner-decorations">
+      <svg class="sparkle sparkle-1" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" fill="rgba(255, 255, 255, 0.45)" />
+      </svg>
+      <svg class="sparkle sparkle-2" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" fill="rgba(255, 255, 255, 0.3)" />
+      </svg>
+      <svg class="sparkle sparkle-3" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0L14.7 9.3L24 12L14.7 14.7L12 24L9.3 14.7L0 12L9.3 9.3L12 0Z" fill="rgba(255, 255, 255, 0.25)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+
+    <!-- CARD 1: NEW ASSIGNMENTS -->
+    <div class="dashboard-card new-assignments-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-header-icon orange-bg">
+            <svg width="22" height="20" viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M11 19.5C10.2 18.8667 9.33333 18.375 8.4 18.025C7.46667 17.675 6.5 17.5 5.5 17.5C4.8 17.5 4.1125 17.5917 3.4375 17.775C2.7625 17.9583 2.11667 18.2167 1.5 18.55C1.15 18.7333 0.8125 18.725 0.4875 18.525C0.1625 18.325 0 18.0333 0 17.65V5.6C0 5.41667 0.0458333 5.24167 0.1375 5.075C0.229167 4.90833 0.366667 4.78333 0.55 4.7C1.31667 4.3 2.11667 4 2.95 3.8C3.78333 3.6 4.63333 3.5 5.5 3.5C6.46667 3.5 7.4125 3.625 8.3375 3.875C9.2625 4.125 10.15 4.5 11 5V17.1C11.85 16.5667 12.7417 16.1667 13.675 15.9C14.6083 15.6333 15.55 15.5 16.5 15.5C17.1 15.5 17.6875 15.55 18.2625 15.65C18.8375 15.75 19.4167 15.9 20 16.1V4.1C20.25 4.18333 20.4958 4.27083 20.7375 4.3625C20.9792 4.45417 21.2167 4.56667 21.45 4.7C21.6333 4.78333 21.7708 4.90833 21.8625 5.075C21.9542 5.24167 22 5.41667 22 5.6V17.65C22 18.0333 21.8375 18.325 21.5125 18.525C21.1875 18.725 20.85 18.7333 20.5 18.55C19.8833 18.2167 19.2375 17.9583 18.5625 17.775C17.8875 17.5917 17.2 17.5 16.5 17.5C15.5 17.5 14.5333 17.675 13.6 18.025C12.6667 18.375 11.8 18.8667 11 19.5ZM13 14.5V5L18 0V10L13 14.5Z"
+                fill="white" />
+            </svg>
+
+          </div>
+          <h2 class="card-title">New Assignments</h2>
+        </div>
+        <a routerLink="/student/assignments" class="view-all-link">View All</a>
+      </div>
+      <div class="card-body">
+        <div class="assignments-list">
+          <div class="assignment-row" *ngFor="let ass of newAssignments">
+            <div class="assignment-info">
+              <img [src]="getCoverImage(ass)" alt="Book Cover" class="book-cover" />
+              <div class="book-details">
+                <h4 class="book-title">{{ ass.title }}</h4>
+                <p class="book-meta">
+                  <span class="subject">{{ ass.subject }}</span>
+                  <span class="due-date">Due: {{ ass.due }}</span>
+                </p>
+              </div>
+            </div>
+            <button type="button" class="start-reading-btn" [routerLink]="'/student/assignments/' + ass.id">Start
+              Reading</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- CARD 3: TEACHER NOTES & ANNOUNCEMENTS -->
+    <div class="dashboard-card announcements-card">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-header-icon orange-bg">
+            <svg width="20" height="16" viewBox="0 0 20 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16 9V7H20V9H16ZM17.2 16L14 13.6L15.2 12L18.4 14.4L17.2 16ZM15.2 4L14 2.4L17.2 0L18.4 1.6L15.2 4ZM3 15V11H2C1.45 11 0.979167 10.8042 0.5875 10.4125C0.195833 10.0208 0 9.55 0 9V7C0 6.45 0.195833 5.97917 0.5875 5.5875C0.979167 5.19583 1.45 5 2 5H6L11 2V14L6 11H5V15H3ZM12 11.35V4.65C12.45 5.05 12.8125 5.5375 13.0875 6.1125C13.3625 6.6875 13.5 7.31667 13.5 8C13.5 8.68333 13.3625 9.3125 13.0875 9.8875C12.8125 10.4625 12.45 10.95 12 11.35Z"
+                fill="white" />
+            </svg>
+          </div>
+          <h2 class="card-title">School Announcements</h2>
+        </div>
+        <a href="javascript:void(0)" class="view-all-link">View All</a>
+      </div>
+      <div class="card-body">
+        <div class="announcements-list">
+          <div class="announcement-callout" *ngFor="let announcement of announcements">
+            <h3 class="callout-title">{{ announcement.title }}</h3>
+            <p class="callout-body">{{ announcement.body }}</p>
+            <div class="callout-footer">
+              <span class="teacher-name">— {{ announcement.teacher }}</span>
+              <span class="announcement-date">{{ announcement.date }}</span>
+            </div>
+            <div class="callout-bg-icon">
+              <svg width="57" height="57" viewBox="0 0 57 57" fill="none" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink">
+                <rect x="13.3506" width="44.9371" height="44.9371" transform="rotate(17.283 13.3506 0)"
+                  fill="url(#pattern0_223_1025)" fill-opacity="0.8" style="mix-blend-mode:color-burn" />
+                <defs>
+                  <pattern id="pattern0_223_1025" patternContentUnits="objectBoundingBox" width="1" height="1">
+                    <use xlink:href="#image0_223_1025" transform="scale(0.00195312)" />
+                  </pattern>
+                  <image id="image0_223_1025" width="512" height="512" preserveAspectRatio="none"
+                    xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAQAElEQVR4Aeydjb3sRrVnm0ngDREMRMBzBB5H4EcExhEYRwCOwDiChyPARABEAEQAROA3ETC17rm6t4+O1K2S6rvW+bVOd6ulqr1XqbX/tauk/l83/yQgAQlIQAISmI6AAmC6JtdhCUhAAhKQwO2mAPAokIAEJCABCUxIQAEwYaPrsgQkIAEJzE0A7xUAUHCRgAQkIAEJTEZAATBZg+uuBCQgAQnMTuDFfwXACwf/S0ACEpCABKYioACYqrl1VgISkIAEZiew+K8AWEj4LAEJSEACEpiIgAJgosbWVQlIQAISmJ3AR/8VAB9Z+EoCEpCABCQwDQEFwDRNraMSkIAEJDA7gXv/FQD3NHwtAQlIQAISmISAAmCShtZNCUhAAhKYncBr/xUAr3n4TgISkIAEJDAFAQXAFM2skxKQgAQkMDuBtf8KgDUR30tAAhKQgAQmIKAAmKCRdVECEpCABGYn8NZ/BcBbJq6RgAQkIAEJDE9AATB8E+ugBCQgAQnMTmDLfwXAFhXXSUACEpCABAYnoAAYvIF1TwISkIAEZiew7b8CYJuLayUgAQlIQAJDE1AADN28OicBCUhAArMT2PNfAbBHxvUSkIAEJCCBgQkoAAZuXF2TgAQkIIHZCez7rwDYZ+MnEpCABCQggWEJKACGbVodk4AEJCCB2Qk88l8B8IiOn0lAAhKQgAQGJaAAGLRhdUsCEpCABGYn8Nh/BcBjPn4qAQlIQAISGJKAAmDIZtUpCUhAAhKYncAz/xUAzwj5uQQkIAEJSGBAAgqAARtVlyQgAQlIYHYCz/1XADxn5BYSkIAEJCCB4QgoAIZrUh2SgAQkIIHZCRzxXwFwhJLbSEACoxL4NDjG8nl4/s3d8t/h9Z8il/v9KY9yWUIxPiTQHgEFQHttokUSkEA6Av8ZiiIIE5yXoP5jWPfv98ufwzPLD+H5t3fLr8Lr/xu53O9PeZTLstSFoPhDKBNbvgrP2BWefEggNYFj5SkAjnFyKwlIoG0CPwvm0esmuBJo/xreE3h5JggTnJeg/r/DZzUeCIr/ChVjy+/CM3YtNiJOsF1REMD4KENAAVCGs7VIQALpCBDACZQETILp70PRLF+H5y/DQqCl5x9edvHAVsQJviyiABGDf/jZhRMa2Q6Bo5YoAI6ScjsJSKAVAv8TDPlLWL4JC0GT4EnQZyET8JOw/n75eXj/2d3Cft+H95Tx/8Jziw98wbd7QcCwAf61aK82dUhAAdBho2myBCQQReCfYWsC6bIQWBfRQDbhp+FzBALZA8QBwiCsauqBIGDY4B/BKoY1vg3PZA7Ckw8J3BM4/loBcJyVW0pAAmMSIKOAOGAYAXFAsCWDgChoURAQ+H8dmgIhgCBgqMDMQADiI46AAiCOl1tLQALzEEAUtC4ICPzYiBBg3sAXoXnIaoQnHzMSiPFZARBDy20lIIGZCdwLAoYNmHT494aAkLkgi4EY4KoCxEFD5mlKawQUAK21iPZIQAI9EGDYgDF50vFMMmxJDJABYI4DQoD7DiAMemCqjZcJxBWgAIjj5dYSkIAE1gSYZLiIgU/Ch9+F5V9haeHBfQcYGmC+AMMDLdikDY0QUAA00hCaIQEJDEHgb8ELJuiRfmcSYStXFJCpWIYHFAKhkUZ8xPqkAIgl5vYSkIAEjhFgzgDpd4YIuO/Asb3yboUwUQjkZdxN6QqAbppKQyUggU4JMETAmDxCgMsKW7j5kEKg04Np3+z4TxQA8czcQwISkMAZAggBLtkj+HLToRbmCWCLGYEzrTnAPgqAARpRFyQgga4IcAUBQZfg26IQYNiiK6Aae7udYaAAOEPNfSQgAQmkIbAIgZaGBrhqgMsHEShpvLSUJgkoAJpsFo2SgAQmI7AMDbQiBLh8kEsH+QGiyZqiR3fP2awAOMfNvSQgAQmkJsDQAEKAS/ZauGqAGwpxfwOEgMMCqVu7gfIUAA00giZIQAISuCPAZMHlqoEW7iOAIGFYgNsLIwruTPVlCwTO2qAAOEvO/SQgAQnkJYAQoOfNDYVauGIAUcLthRkeyOu5pRchoAAogtlKJCABCZwmwA2F6IVzi+HThSTakQwAEwS/DeXxOjz5qEvgfO0KgPPs3FMCEpBAKQLMD+AWw/zWQAu/QIgtDAsgTEoxsJ7EBBQAiYFanAQkIIGMBPitAYIuvz5Y+46C2IEI8EqBjA3+rOgrnysArtBzXwlIQAJ1CDA7nwBce5IgwwDYwrAAr+vQsNZTBBQAp7C5kwQkIIHqBJZJgr8MltTOBjAx0MsFQ0OUfVyrTQFwjZ97S0ACEqhN4IdgAHftq50NwAaGBLhaIJjko3UCCoDWW0j7JCABCTwnwCRBLhlkbsDzrfNuwf0CWPLWYum3qwgUAFcJur8EJCCBdggwHs+VArXvG0AWwHkB7RwXm5YoADaxuFICEpBAtwSWKwVq306YeQEMCTg5MMuhdL1QBcB1hpYgAQlIoDUCDAnQC/8yGFZzgiBXKnD3QJ6DKT5aIqAAaKk1tEUCEpBAWgL83DDBt+bNg8gAkAkgI5DWu4lLS+G6AiAFRcuQgAQk0C4BLhdEBNS8lTAigDkBZCXaJTWZZQqAyRpcdyUggWkJcPtehgRqAuDqAEXA5RZIU4ACIA1HS5GABCTQAwGGBLhKoOa8AEVAI0eKAqCRhtAMCUhAAoUILFcJ1JwXoAi40NipdlUApCJpORKQgAT6IcC8AG4cVPPugYqAyseLAqByA1i9BCQggUoEuFQQEVDzfgGKgOjGT7eDAiAdS0uSgAT6JsBM+U+DCyzMWg8vp3gwKa/m5EBFQKXDTAFQCbzVSkACWQkQwAnkX4VafvN+4Vp0Fm5M8++wbr3wa3Z/DutZfgzP68/Zj/1ZCFqU+3nYjnrCU9cPJgfW/FVBeCJEuoZYwviUdSgAUtK0LAlIoAYBAjDB+NtQOcGZ4M1CIOfe+L8N61lId7Pwq3VhVfSD/difhWBFmfwSH/UgFqiT+rEFYcD20ZVU3AFf8K3WFQKIAOqviGCuqhUAc7W33kqgdwIE1S+CEwR7euwEXgIwwZjr3Akg9P7DJsUf1Ev92EIwJWOAKCCwYTO2FzcqskKuEMCHWiKAmwUxFBNp9iybp/VTAZCWp6VJQAJ5CTB7nUlrX4dquJ79J+H5fmHdZ2HdsnwTXnMHPGa71whqiAKyBaTYEQQsCAIyBMG0Jh+LCKhxmSC8yKLw3CSckYxSAIzUmvoiAQkQvMgILAu98fvMAGIBccCkN4RE6Z/NJQuAICBDsGQHWhQDcCQToAho6DuV2hQFQGqilicBCbROAHFAj5xATED+eTC4hiCgl4sNixhgWKOl9PdymWANEQAHMiWhaXzkIqAAyEXWciUggV4IMKywFgQMMZQMfIgBMhXMa2BhzkAL/BYR8McKxvDrgYqAD+DTv1AApGdqiRKQQN8EEARcPUAvlOxAaTFAvQgShgi4ogBxUJMoIoBgzJBJaTvIkLCUrneK+hQAUzSzTkpAAicJ3IsBJhgyobDUvAECP3MYEAL0hBmuOOlGkt0IxDVEAL4jQJI40WshOexWAOSgapkSkMCIBJgYR5qeQMycgZJDBATf5QoC6q/FFztqiYCaftfinbVeBUBWvBYuAQkMSoAUPal6rigoOT5OAK4tBLChtAggG8I9AgY9nJ65ledzBUAerpYqAQnMQYArCkhPM1eAoFjqXgME4ZpCgPrxt2QrI7iYm1GyzqHrUgAM3bw6V4kAJyombzF2yU1NuFvd1sJnLGzLrG/2q2Sy1V4kwFwBgiJp6pKBkToRAhxD9JIvuhG1O3WX9BXj+G0HBBevp1lyOaoAyEXWcmcjwE1TCPhM2OIyLiZvcYJk/R4LPmNhW1LK7Mf+pDo50RFM9vZ1fZsEmDFPuy8ZgVJWcgxx/JQOjvhaWgTwPfO7keDIUgAkgGgRUxOg586Jl548J8OrvTD25yROqpOeHWUrBvo7xJaMAHMEuA1xCQ8IiohHjkVel6iTOjjuS86D4DuCn9Q9wZLPRQVAPraWPDYB0vWcaOm58zqXt5S9iAHqQ3Dkqsty0xNgjgBZHoRAqasGqA/hyLBAeo+2S0QElPIPC5bvBa9dThJQAJwE525TE6BHzgmWE21JENSH4GCYgJN7yV5eST9HrAshQNDipkIlJgrSS16GBag3N1OGPjg+S4oAvofUmdu3quXnrFwBkJOuZY9GgJMq44/0yGv6hh2c3BkiwB6FQM3WiKubY4eAXGpYgLrIHBEs4yyN33oRASUEzmIdQwF8H5b3PkcQUABEwHLTqQlwkuFESqqzJRDYoxBoqUWe28L8AHquvwyblgiWHLsIjxLBsrQIWHwLKEd85PVJAZCXr6WPQ4CTJ72pVj1SCLTaMvt28SuAZG+4vfD+Vuk+YXJpiaEr7piIwCkhbqDDvBjq47VLBAEFQAQsN52WAL2nXk4wixBgjgC9o2kbrRPH6TFze2EmCZb4jQEEB5ksjo+ciBABHIs567gvm6Gw4Y73ewdzvFYA5KBqmSMRIPCXGD9NzWyZI9Cj7alZ9FDeMkmw1OV0HB+5gyYZDn4zoQR/hA0+lahrmDoUAMM0pY5kIECPgpNkhqKLFIn9ZC9KpH2LODR4JWQDSNMTNEukz+mhkw3gOMmFlqtWuPIhV/n35SJ2Eez36zp+nd90BUB+xtbQLwFOkPQs+vXgxXLmLnCi/za8zXmyD8X7SECAoEkgK3FJ3XJs8JzA9M0iEKGl7hbIMb5phCvfElAAvGXiGgksBOhRLK9HeGasmSsG6GWO4M/IPjCGTlAuMUGQehCIPOdiipguJWiGGArI1RD35SoA7mn4WgIfCXDCGqH3/9Gjl1dkALiigYXXL2v93yoBRFuJywU5Fhgq4rjPxYKsRomJjkxwzClmcvEpXq4CoDhyK+yEwOi9ZPwzG9DHwchkOoJniR40c15yiYBljkOJ+Q2dDwWUOTAVAGU4W0tfBOgNfd6XyaesxU8yASy8PlWIOxUhwJAAIqDEHQRzigD8yCUw7hsCViXqua+zu9cKgO6aTIMLEODkUaCaZqpYsgGz+d1MAxw0hB40bVRiQl1OEUBGo8SVAQwFdClsDx4PlzdTAFxGaAEDEuAkO6BbD13iRMlEMFOnDzE18SE9Wy4VzG1MThFQ4soA5vAwhyI3p27LVwB023QanpHAzBOIOGEyGWxmBhkPrWRFc6lgicmBOUUAx1rueQ1kARACycDnL6hcDQqAcqytqR8Cv+jH1CyWEvzJBtDTzFKBhSYhQCqdbFXuSXW5RMAypJHbfrNaO4ebAmAHjKunJkA6fGoAwXkYcOJn4XVY5aNBAkyqQwTk7kkTRBGGqREgApiDkrrc+/IoH0b365p9XdIwBUBJ2tbVAwFPFK9biSwA2YAcJ//XNfnuLIESIgARyHGQI53O7yB8c9b5g/sxFHBw03k2UwDM09Z6KoGzBAj+nPzpSZ0tI8d+2MXl9XnICgAAEABJREFUmpzcWbCRhTkM/w4VHlnYln2WhXL4edlPw/4EvfDUxYOeNOI1ZyYAHrkuGeXufTkvcYQNYrbxxixrngKgLG9rk0CvBJaTP6ng0j5QNwGZ4EwA4gZGBHeCN+PgBA8WTvIsCIOjNrIt+ywL5TDBjl7pj6EQFsQBfiMMcvSAQzVJHosIyHmZILxogyQGrwpBYOacD8Dxs6py7rcKgLnbX+8lEEuAmdsERIJy7L5ntifgEnR+Enamh8i98bkEjuvISRuzEPD4LEfwwE/EAX4jDBAfCA8EAdmHYFZTD0QAPV2Y5DIMHswNSV0+tlN26nKX8jiWYLO8b+65tEEKgNLErU8C/RPgJE0QJDDn9uafoQJ64+uF68jprbNwUscmgvVPw/afhQWRQBDMce95/EYQkH0gE0GPmB+OIsCEqpt4wAT/cxlD+TBIXT7zGRB3qctdyjMLsJAIzwqAAMGHBCQQTYBgRyaAQBC9c8Yd6EUiFuitYxt2/jzUtwiCHFkCUtcIErID9IwRI6HK6g/8zykCyIIghlI7Css/pi70fXkcDzmEy/virzyV31cBUJ65NUpgFAL0uAl4rfeqyCIsggCbuYEOgTGHGCDoIowQA2QFqK9me2MPvuaygexHDh+xO0f2Bg4crzlspuyuFgVAV82lsRJokgBpeIRALydVUvcEGOwlM5Cjt0lPk54skwhhUzMrgK+5RAB+4l/qA5NMDnanLpfyaPdcZVP+qaXGTgqAGtStUwLjEeCESs+Xk2tP3pEZIIXPMAETCnNmBeCTI2V+hDftk0sEwC9HWp2hHNrkiH+x25Cdid1nuO0VAMM1qQ5dJMBJ52IR0+5OcCs1OTA1ZIYJyGTQoyUrkCP9TBYAPvSYqSe1D8/KyykCcs0HoE1y3NsA/vB4xqzQ53WqUQDU4W6tEhiVACfWmj3dq1xJPZMVwA+EQI7gQ+BhjkANIUDduTIBOecD5MjMMBfg6vHS9f4KgK6bT+MzEchx0s9kapPFMgxAT5dg06SBB41CCJDVQAjkyAjAB06l09Gk63Mc44gmeuwH8R7ejEsDc5SLvbTBYUNybVirXAVALfLW2zIBeoEt29eLbfRwSwe3HGwWIcB4dOqeKGKJyYIIAcRGDvvXZXJ8MxyRQwTQ3pS9rvPqexhxs6er5az3nzoLoABYHw6+l8Dt5jyAW7I=" />
+                </defs>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 4: ISLAMIC CONTENT ALERT -->
+    <div class="dashboard-card alert-card" *ngIf="alert">
+      <div class="card-header">
+        <div class="card-header-left">
+          <div class="card-header-icon orange-bg" style="background-color: #FC44071C;">
+            <svg width="22" height="19" viewBox="0 0 22 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
+                fill="#FC4407" />
+            </svg>
+          </div>
+          <h2 class="card-title">Islamic Content Alert</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="alert-callout">
+          <p class="callout-body">{{ alert.body }}</p>
+          <div class="callout-footer">
+            <span class="teacher-name">— {{ alert.teacher }}</span>
+            <span class="announcement-date">{{ alert.date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

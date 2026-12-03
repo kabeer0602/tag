@@ -1,0 +1,168 @@
+<div class="ct_inner_header_bg mt-4 mb-5 ct_px_28">
+  <div class="d-flex justify-content-between gap-3 mb-4 ct_flex_col_575">
+    <h3 class="ct_fs_18 ct_fw_300 ct_text_primary">
+      <a routerLink="/teacher-enrollment" class="ct_text_primary"><i class="fa-solid fa-chevron-left"></i></a>
+      Teacher Enrollment Details
+    </h3>
+    <div *ngIf="teacherDetail as teacher">
+      <span class="mb-0 ct_custom_badge text-uppercase"
+        [class.ct_pending_badge]="(teacher.approvalStatus || teacher.status)?.toLowerCase() === 'pending'"
+        [class.ct_approved_badge]="(teacher.approvalStatus || teacher.status)?.toLowerCase() === 'active' || (teacher.approvalStatus || teacher.status)?.toLowerCase() === 'approved'"
+        [class.ct_rejected_badge]="(teacher.approvalStatus || teacher.status)?.toLowerCase() === 'inactive' || (teacher.approvalStatus || teacher.status)?.toLowerCase() === 'rejected'">
+        {{ ((teacher.approvalStatus || teacher.status)?.toLowerCase() === 'active' ? 'APPROVED' : (teacher.approvalStatus || teacher.status)) || 'PENDING' }}
+      </span>
+    </div>
+  </div>
+
+  <ng-container *ngIf="teacherDetail as teacher">
+    <div class="ct_mt_50 bg-white ct_border_10 ct_box_shadow_25 ct_p_30 ct_576_p_20">
+      <h3 class="ct_fw_300 ct_fs_18 mb-4">Teacher Information</h3>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">FIRST NAME</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ teacher.firstName || 'N/A' }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">LAST NAME</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ teacher.lastName || 'N/A' }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">EMAIL ADDRESS</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">
+              <svg width="15" height="12" viewBox="0 0 15 12" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
+                <path d="M1.5 12C1.0875 12 0.734375 11.8531 0.440625 11.5594C0.146875 11.2656 0 10.9125 0 10.5V1.5C0 1.0875 0.146875 0.734375 0.440625 0.440625C0.734375 0.146875 1.0875 0 1.5 0H13.5C13.9125 0 14.2656 0.146875 14.5594 0.440625C14.8531 0.734375 15 1.0875 15 1.5V10.5C15 10.9125 14.8531 11.2656 14.5594 11.5594C14.2656 11.8531 13.9125 12 13.5 12H1.5ZM7.5 6.75L1.5 3V10.5H13.5V3L7.5 6.75ZM7.5 5.25L13.5 1.5H1.5L7.5 5.25ZM1.5 3V1.5V3V10.5V3Z" fill="#6F767E"/>
+              </svg>
+              {{ teacher.email || 'N/A' }}
+            </h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">PHONE NUMBER</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
+                <path d="M12.7125 13.5C11.15 13.5 9.60625 13.1594 8.08125 12.4781C6.55625 11.7969 5.16875 10.8313 3.91875 9.58125C2.66875 8.33125 1.70312 6.94375 1.02188 5.41875C0.340625 3.89375 0 2.35 0 0.7875C0 0.5625 0.075 0.375 0.225 0.225C0.375 0.075 0.5625 0 0.7875 0H3.825C4 0 4.15625 0.059375 4.29375 0.178125C4.43125 0.296875 4.5125 0.4375 4.5375 0.6L5.025 3.225C5.05 3.425 5.04375 3.59375 5.00625 3.73125C4.96875 3.86875 4.9 3.9875 4.8 4.0875L2.98125 5.925C3.23125 6.3875 3.52813 6.83437 3.87188 7.26562C4.21562 7.69688 4.59375 8.1125 5.00625 8.5125C5.39375 8.9 5.8 9.25937 6.225 9.59062C6.65 9.92188 7.1 10.225 7.575 10.5L9.3375 8.7375C9.45 8.625 9.59688 8.54062 9.77812 8.48438C9.95937 8.42813 10.1375 8.4125 10.3125 8.4375L12.9 8.9625C13.075 9.0125 13.2188 9.10312 13.3313 9.23438C13.4438 9.36563 13.5 9.5125 13.5 9.675V12.7125C13.5 12.9375 13.425 13.125 13.275 13.275C13.125 13.425 12.9375 13.5 12.7125 13.5ZM2.26875 4.5L3.50625 3.2625L3.1875 1.5H1.51875C1.58125 2.0125 1.66875 2.51875 1.78125 3.01875C1.89375 3.51875 2.05625 4.0125 2.26875 4.5ZM8.98125 11.2125C9.46875 11.425 9.96562 11.5938 10.4719 11.7188C10.9781 11.8438 11.4875 11.925 12 11.9625V10.3125L10.2375 9.95625L8.98125 11.2125Z" fill="#6F767E"/>
+              </svg>
+              {{ teacher.phone || 'N/A' }}
+            </h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">SPECIALIZATION</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ teacher.specialization || teacher.teacherProfile?.specialization || 'N/A' }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">JOINED / APPLIED ON</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ (teacher.appliedDate || teacher.createdAt | date:'longDate') || 'N/A' }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="ct_fw_300 ct_fs_18 my-4">Professional Information</h3>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">QUALIFICATION</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
+                <path d="M4.25625 8.775L4.9125 6.6375L3.1875 5.25H5.325L6 3.15L6.675 5.25H8.8125L7.06875 6.6375L7.725 8.775L6 7.44375L4.25625 8.775ZM1.5 15.75V9.95625C1.025 9.43125 0.65625 8.83125 0.39375 8.15625C0.13125 7.48125 0 6.7625 0 6C0 4.325 0.58125 2.90625 1.74375 1.74375C2.90625 0.58125 4.325 0 6 0C7.675 0 9.09375 0.58125 10.2563 1.74375C11.4188 2.90625 12 4.325 12 6C12 6.7625 11.8687 7.48125 11.6062 8.15625C11.3438 8.83125 10.975 9.43125 10.5 9.95625V15.75L6 14.25L1.5 15.75ZM6 10.5C7.25 10.5 8.3125 10.0625 9.1875 9.1875C10.0625 8.3125 10.5 7.25 10.5 6C10.5 4.75 10.0625 3.6875 9.1875 2.8125C8.3125 1.9375 7.25 1.5 6 1.5C4.75 1.5 3.6875 1.9375 2.8125 2.8125C1.9375 3.6875 1.5 4.75 1.5 6C1.5 7.25 1.9375 8.3125 2.8125 9.1875C3.6875 10.0625 4.75 10.5 6 10.5ZM3 13.5188L6 12.75L9 13.5188V11.1938C8.5625 11.4438 8.09062 11.6406 7.58437 11.7844C7.07812 11.9281 6.55 12 6 12C5.45 12 4.92188 11.9281 4.41563 11.7844C3.90938 11.6406 3.4375 11.4438 3 11.1938V13.5188Z" fill="#6F767E"/>
+              </svg>
+              {{ teacher.qualification || teacher.teacherProfile?.qualification || 'N/A' }}
+            </h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">TEACHING EXPERIENCE</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ (teacher.yearsOfExperience ? teacher.yearsOfExperience + ' Years' : '') || (teacher.teacherProfile?.experienceYears ? teacher.teacherProfile?.experienceYears + ' Years' : '') || (teacher.experienceYears ? teacher.experienceYears + ' Years' : 'N/A') }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <div class="col-md-6 mb-4">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">APPLYING FOR GRADE</p>
+            <h4 class="ct_fs_16 ct_fw_300 mb-0">{{ teacher.teachingGrade || teacher.teacherProfile?.teachingGrade || 'N/A' }}</h4>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div>
+        <!-- Resume / CV (Hidden for now) -->
+        <!-- <div class="col-md-6 mb-4" *ngIf="teacher.resumeUrl || teacher.teacherProfile?.resumeUrl">
+          <div>
+            <p class="ct_fs_13 ct_fw_600 ct_text_para mb-2 opacity-75">RESUME / CV</p>
+            <a [href]="getResumeUrl(teacher.resumeUrl || teacher.teacherProfile?.resumeUrl)" target="_blank"
+               class="btn btn-sm text-white fw-semibold d-inline-flex align-items-center gap-2 px-3 py-2"
+               style="background:linear-gradient(135deg,#0267EB,#0251C4);border-radius:8px;text-decoration:none;">
+              <i class="fa-solid fa-file-pdf"></i> View / Download Resume
+            </a>
+            <div class="custom_divider mt-3"></div>
+          </div>
+        </div> -->
+      </div>
+
+      <div class="d-flex justify-content-end gap-3 ct_mt_45" *ngIf="(teacher.approvalStatus || teacher.status)?.toLowerCase() === 'pending'">
+        <button class="rejected-btn" (click)="rejectTeacher()">Reject</button>
+        <button class="approved-btn" (click)="approveTeacher()">Approve</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="alert alert-danger mt-4" role="alert">
+    {{ error }}
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div *ngIf="showConfirmModal" class="ct_modal_overlay">
+    <div class="ct_modal_box">
+      <div class="ct_modal_icon_wrapper" [class.ct_modal_icon_approve]="confirmType === 'approve'"
+        [class.ct_modal_icon_reject]="confirmType === 'reject'"
+        [class.ct_modal_icon_confirm]="confirmType === 'confirm'">
+        <i class="fa-solid" [class.fa-check]="confirmType === 'approve'" [class.fa-xmark]="confirmType === 'reject'"
+          [class.fa-question]="confirmType === 'confirm'"></i>
+      </div>
+      <h3 class="ct_modal_title">{{ confirmTitle }}</h3>
+      <p class="ct_modal_message">{{ confirmMessage }}</p>
+      <div class="ct_modal_actions">
+        <button class="ct_modal_btn ct_modal_btn_cancel" (click)="closeConfirmModal()">Cancel</button>
+        <button class="ct_modal_btn" [class.ct_modal_btn_approve]="confirmType === 'approve'"
+          [class.ct_modal_btn_reject]="confirmType === 'reject'"
+          [class.ct_modal_btn_confirm]="confirmType === 'confirm'" (click)="onConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div *ngIf="showToastMessage" class="ct_toast_container">
+    <div class="ct_toast" [class.ct_toast_success]="toastType === 'success'"
+      [class.ct_toast_error]="toastType === 'error'" [class.ct_toast_info]="toastType === 'info'">
+      <span class="ct_toast_icon">
+        <i class="fa-solid" [class.fa-circle-check]="toastType === 'success'"
+          [class.fa-circle-xmark]="toastType === 'error'" [class.fa-circle-info]="toastType === 'info'"></i>
+      </span>
+      <p class="ct_toast_message">{{ toastMessage }}</p>
+    </div>
+  </div>
+</div>
+

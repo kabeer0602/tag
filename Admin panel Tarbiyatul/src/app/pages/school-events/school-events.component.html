@@ -1,0 +1,119 @@
+<div class="ct_inner_header_bg mt-4 mb-5 ct_px_28">
+  <div class="ct_main_head mb-4 d-flex justify-content-between align-items-center mt-3 ct_flex_col_767 gap-md-5 gap-3">
+    <div>
+      <h4 class="ct_fs_24 ct_fw_300 mb-1">School Events</h4>
+      <p class="ct_fs_16 ct_fw_400 ct_text_para mb-0">Create and manage school events.</p>
+    </div>
+    <div class="d-flex gap-2 ct_flex_col_575 ct_w_100_575">
+      <div class="ct_w_100_575">
+        <a routerLink="/create-school-event"
+          class="ct_gradient_btn text-nowrap px-3 d-flex align-items-center justify-content-center"
+          style="border-radius: 4px; height: 50px;">
+          Create School Event
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="">
+    <!-- Search -->
+    <!-- <div class="search-box w-100">
+      <div class="input-group position-relative">
+        <input type="text" class="form-control ct_input ps-5" placeholder="Search..." />
+        <i class="fas fa-search ct_show_left ct_text_para"></i>
+      </div>
+    </div> -->
+
+
+  </div>
+
+  <div *ngIf="isLoading" class="text-center my-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger mt-4">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && eventsList.length === 0 && !errorMessage" class="text-center my-5">
+    <p class="ct_text_para ct_fs_18">No school events found.</p>
+  </div>
+
+  <div *ngIf="!isLoading && eventsList.length > 0" class="row mt-4">
+    <div *ngFor="let item of eventsList; let i = index" class="col-xl-4 col-md-6 col-12 mb-4">
+      <div class="notice-card" [style.borderColor]="getTheme(i).border">
+        <div class="notice-header" [style.background]="getTheme(i).headerBg" [style.borderColor]="getTheme(i).border">
+          <div class="date-box" [style.background]="getTheme(i).dateBg" [style.color]="getTheme(i).dateColor">
+            <span class="day">{{ getDay(item.eventDate) }}</span>
+            <span class="month">{{ getMonth(item.eventDate) }}</span>
+          </div>
+          <div class="title-content">
+            <small>Title:</small>
+            <h5>{{ item.title }}</h5>
+          </div>
+        </div>
+        <div class="notice-body">
+          <p class="notice-desc">
+            {{ item.description }}
+          </p>
+          <div class="d-flex justify-content-between align-items-end">
+            <div class="date-time">
+              <p><strong>Date:</strong> {{ formatDate(item.eventDate) }}</p>
+              <p><strong>Time:</strong> {{ formatTime(item.eventTime) }}</p>
+            </div>
+            <div class="action-btns d-flex gap-2 align-items-center">
+              <a [routerLink]="['/edit-school-event', item.id]" class="edit-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M11.492 2.0364C11.906 2.0364 12.242 2.3724 12.242 2.7864C12.242 3.2004 11.906 3.5364 11.492 3.5364H7.753C5.169 3.5364 3.5 5.3064 3.5 8.0454V16.3594C3.5 19.0984 5.169 20.8684 7.753 20.8684H16.577C19.161 20.8684 20.831 19.0984 20.831 16.3594V12.3314C20.831 11.9174 21.167 11.5814 21.581 11.5814C21.995 11.5814 22.331 11.9174 22.331 12.3314V16.3594C22.331 19.9534 20.018 22.3684 16.577 22.3684H7.753C4.312 22.3684 2 19.9534 2 16.3594V8.0454C2 4.4514 4.312 2.0364 7.753 2.0364H11.492ZM20.2016 2.915L21.4186 4.132C22.0116 4.724 22.3376 5.511 22.3366 6.349C22.3366 7.187 22.0106 7.973 21.4186 8.564L13.9096 16.073C13.3586 16.624 12.6246 16.928 11.8446 16.928H8.0986C7.8966 16.928 7.7026 16.846 7.5616 16.701C7.4206 16.557 7.3436 16.362 7.3486 16.159L7.4426 12.38C7.4616 11.628 7.7646 10.921 8.2966 10.388H8.2976L15.7706 2.915C16.9926 1.695 18.9796 1.695 20.2016 2.915ZM15.155 5.651L9.3576 11.449C9.0986 11.708 8.9516 12.052 8.9426 12.417L8.8676 15.428H11.8446C12.2246 15.428 12.5806 15.281 12.8496 15.012L18.682 9.178L15.155 5.651ZM16.8306 3.976L16.215 4.59L19.742 8.118L20.3586 7.503C20.6666 7.195 20.8366 6.785 20.8366 6.349C20.8366 5.912 20.6666 5.501 20.3586 5.193L19.1416 3.976C18.5046 3.341 17.4686 3.341 16.8306 3.976Z"
+                    fill="#19CE71" />
+                </svg>
+              </a>
+              <a class="delete-btn" (click)="setDeleteId(item.id)" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M19.3846 8.7197C19.7976 8.7537 20.1056 9.1147 20.0726 9.5277C20.0666 9.5957 19.5246 16.3067 19.2126 19.1217C19.0186 20.8687 17.8646 21.9317 16.1226 21.9637C14.7896 21.9867 13.5036 21.9997 12.2466 21.9997C10.8916 21.9997 9.5706 21.9847 8.2636 21.9577C6.5916 21.9247 5.4346 20.8407 5.2456 19.1287C4.9306 16.2887 4.3916 9.5947 4.3866 9.5277C4.3526 9.1147 4.6606 8.7527 5.0736 8.7197C5.4806 8.7087 5.8486 8.9947 5.8816 9.4067C5.88479 9.45011 6.10514 12.1837 6.34526 14.8884L6.39349 15.4282C6.51443 16.7725 6.63703 18.0643 6.7366 18.9637C6.8436 19.9367 7.3686 20.4387 8.2946 20.4577C10.7946 20.5107 13.3456 20.5137 16.0956 20.4637C17.0796 20.4447 17.6116 19.9527 17.7216 18.9567C18.0316 16.1627 18.5716 9.4747 18.5776 9.4067C18.6106 8.9947 18.9756 8.7067 19.3846 8.7197ZM14.3454 2C15.2634 2 16.0704 2.619 16.3074 3.506L16.5614 4.767C16.6435 5.18037 17.0062 5.48226 17.4263 5.48889L20.708 5.489C21.122 5.489 21.458 5.825 21.458 6.239C21.458 6.653 21.122 6.989 20.708 6.989L17.4556 6.98885C17.4505 6.98895 17.4455 6.989 17.4404 6.989L17.416 6.988L7.04162 6.98888C7.03355 6.98896 7.02548 6.989 7.0174 6.989L7.002 6.988L3.75 6.989C3.336 6.989 3 6.653 3 6.239C3 5.825 3.336 5.489 3.75 5.489L7.031 5.488L7.13202 5.48161C7.50831 5.43279 7.82104 5.147 7.8974 4.767L8.1404 3.551C8.3874 2.619 9.1944 2 10.1124 2H14.3454ZM14.3454 3.5H10.1124C9.8724 3.5 9.6614 3.661 9.6004 3.892L9.3674 5.062C9.33779 5.2102 9.29467 5.35301 9.23949 5.48927H15.2186C15.1634 5.35301 15.1201 5.2102 15.0904 5.062L14.8474 3.846C14.7964 3.661 14.5854 3.5 14.3454 3.5Z"
+                    fill="#B80020" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalpostLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content ct_border_radius_20">
+      <div class="modal-body p-5">
+        <div class="deleteModalpost_modal">
+          <figure>
+            <div class="">
+              <figcaption>
+                <h4 class="ct_fs_24 ct_fw_300 ct_mb_12">Delete Event</h4>
+                <p class="ct_text_para ct_fs_18 mb-0">Are you sure you want to delete this event?</p>
+              </figcaption>
+              <button type="button" class="ct_close_icon" data-bs-dismiss="modal" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </figure>
+          <div class="d-flex justify-content-center border-0 gap-3 ct_modal_footer ct_mt_32 ct_flex_col_575">
+            <button type="button" data-bs-dismiss="modal" class="ct_h_40 ct_modal_btn_cancel flex-grow-1 ct_w_100_575">
+              No, Cancel
+            </button>
+            <button type="button" (click)="confirmDelete()" [disabled]="isDeleting" class="ct_h_40 ct_modal_btn flex-grow-1 ct_w_100_575" data-bs-dismiss="modal">
+              <span *ngIf="isDeleting" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+              Yes Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

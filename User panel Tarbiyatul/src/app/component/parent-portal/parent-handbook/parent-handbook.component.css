@@ -1,0 +1,215 @@
+.hb-card {
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  background-color: white;
+  padding: 17px 24px;
+}
+
+.hb-header-text {
+  font-size: 18px;
+  font-family: 'Inter',sans-serif;
+  color: #000000;
+
+}
+
+.hb-icon-size-sm {
+  font-size: 14px;
+}
+
+.hb-icon-size-md {
+  font-size: 16px;
+}
+
+/* Unpaid State */
+.hb-unpaid-graphic-container {
+  width: 140px;
+  height: 140px;
+}
+
+.hb-unpaid-circle-bg {
+  background-color: #FDF2F2;
+}
+
+.hb-unpaid-box {
+  width: 90px;
+  height: 110px;
+  background-color: #FCE8E8;
+  border: 2px solid white;
+}
+
+.hb-unpaid-lock-box {
+  width: 45px;
+  height: 50px;
+  background-color: #E53E3E;
+  color: white;
+  font-size: 20px;
+}
+
+.hb-unpaid-question-badge {
+  width: 16px;
+  height: 16px;
+  background-color: #E53E3E;
+  color: white;
+  font-size: 8px;
+}
+
+.hb-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  font-family: 'Inter',sans-serif;
+}
+
+.hb-card-subtitle {
+  max-width: 285px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.hb-unpaid-alert {
+  background-color: #FDF5F5;
+  border: 1px solid #FCE8E8;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.hb-unpaid-alert-icon {
+  color: #E53E3E;
+  font-size: 18px;
+}
+
+.hb-unpaid-alert-title {
+  color: #E53E3E;
+  font-size: 15px;
+  font-family: 'Inter',sans-serif;
+}
+
+.hb-unpaid-alert-text {
+  color: #DC2626;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 333px;
+}
+
+.hb-btn-orange {
+  background-color: #FF5C00;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hb-btn-orange:hover {
+  background-color: #e07a16;
+}
+
+
+
+.hb-info-icon-circle-blue {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+}
+
+.hb-info-icon-blue {
+  color: #5C82FF;
+  font-size: 10px;
+}
+
+.hb-info-list-blue {
+  font-size: 12px;
+  color: #5C82FF !important;
+  font-weight: 500;
+  list-style: disc;
+}
+
+/* Paid State */
+.hb-paid-circle-bg {
+  background-color: #F0FDF4;
+}
+
+.hb-paid-sparkle {
+  color: #10B981;
+  font-size: 12px;
+}
+
+.hb-paid-box {
+  width: 80px;
+  height: 110px;
+  background-color: #10B981;
+  border: 2px solid white;
+}
+
+.hb-paid-check-circle {
+  width: 36px;
+  height: 36px;
+  color: #10B981;
+  font-size: 18px;
+}
+
+.hb-file-box {
+  background-color: white;
+  border: 1px solid #E5E7EB;
+}
+
+.hb-pdf-icon-box {
+  width: 45px;
+  height: 50px;
+  background-color: #FDF2F2;
+  border: 1px solid #FCA5A5;
+  flex-shrink: 0;
+}
+
+.hb-pdf-icon {
+  color: #EF4444;
+  font-size: 18px;
+}
+
+.hb-pdf-badge {
+  color: white;
+  background-color: #EF4444;
+  font-size: 8px;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.hb-file-title {
+  font-size: 16px;
+  font-family: "Inter",sans-serif;
+  font-weight: 600;
+}
+
+.hb-file-desc {
+  font-size: 12px;
+}
+
+.hb-file-meta {
+  font-size: 10px;
+}
+
+.hb-btn-green {
+  background-color: #00A651;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.hb-btn-green:hover {
+  background-color: #0d9e6f;
+  color: white;
+}
+
+.hb-info-box-green {
+  background-color: #F0FDF4;
+  border-radius: 8px;
+}
+
+.hb-info-icon-green {
+  color: #10B981;
+  font-size: 14px;
+}
+
+.hb-info-list-green {
+  font-size: 12px;
+  color: #01A651;
+  font-weight: 500;
+  list-style: disc;
+}

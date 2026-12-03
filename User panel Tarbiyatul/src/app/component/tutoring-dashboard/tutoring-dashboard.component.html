@@ -1,0 +1,1129 @@
+<div class="portal-container">
+
+  <!-- MOBILE SIDEBAR OVERLAY -->
+  <div class="sidebar-backdrop-overlay d-lg-none" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="portal-sidebar" [class.active]="isSidebarOpen">
+    <!-- Brand Logo Section -->
+    <div class="sidebar-brand">
+      <img src="assets/img/logo.png" alt="TIAG Logo" class="brand-logo-img" />
+      <div class="brand-text">
+        <span class="brand-title">TIAG</span>
+        <span class="brand-sub">Tutoring & Adult Learning</span>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="sidebar-menu-wrapper">
+      <span class="menu-section-title">TUTORING PORTAL</span>
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="javascript:void(0)" (click)="setTab('assignments'); isSidebarOpen = false" class="nav-item"
+              [class.active]="activeTab === 'assignments'">
+              <i class="fa-solid fa-file-signature nav-icon"></i>
+              <span>Assignments</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" (click)="setTab('payments'); isSidebarOpen = false" class="nav-item"
+              [class.active]="activeTab === 'payments'">
+              <i class="fa-solid fa-credit-card nav-icon"></i>
+              <span>Payments (USD $)</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" (click)="setTab('profile'); isSidebarOpen = false" class="nav-item"
+              [class.active]="activeTab === 'profile'">
+              <i class="fa-solid fa-user-circle nav-icon"></i>
+              <span>Learner Profile</span>
+            </a>
+          </li>
+          <li>
+            <a href="javascript:void(0)" (click)="setTab('support'); isSidebarOpen = false" class="nav-item"
+              [class.active]="activeTab === 'support'">
+              <i class="fa-solid fa-headset nav-icon"></i>
+              <span>Help & Support</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+      <a href="javascript:void(0)" (click)="logout()" class="logout-btn">
+        <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MIDDLE MAIN CONTENT -->
+  <main class="portal-main">
+    <!-- Portal Header -->
+    <header class="portal-header">
+      <div class="d-flex align-items-center gap-3">
+        <i class="fa-solid fa-bars d-lg-none d-block" style="font-size: 20px; cursor: pointer; color: #FC800A;"
+          (click)="toggleSidebar()"></i>
+        <div class="header-greeting">
+          <h1 class="greeting-title">Assalamualaikum, {{ userProfile.fullName }} 👋</h1>
+          <p class="greeting-subtitle">Adult Learning & 1-on-1 Tutoring Dashboard</p>
+        </div>
+      </div>
+      <div class="header-actions d-flex align-items-center gap-3">
+        <span class="badge px-3 py-2 rounded-pill d-none d-sm-inline-block"
+          style="background-color: #FEF3C7; color: #92400E; font-weight: 600; font-size: 13px;">
+          <i class="fa-solid fa-graduation-cap me-1"></i> {{ userProfile.gradeLevel || 'Adult Learner' }}
+        </span>
+
+        <!-- Notification Bell Icon -->
+        <div
+          class="notification-btn-box d-flex align-items-center justify-content-center bg-white rounded-3 border shadow-sm"
+          style="width: 42px; height: 42px; cursor: pointer;">
+          <i class="fa-solid fa-bell text-dark fs-6"></i>
+        </div>
+
+        <!-- Profile Dropdown -->
+        <div class="dropdown position-relative">
+          <button
+            class="btn btn-white bg-white border rounded-3 shadow-sm d-flex align-items-center gap-2 py-2 px-3 dropdown-toggle"
+            type="button" id="tutoringUserDropdown" data-bs-toggle="dropdown" aria-expanded="false"
+            style="color: #111827; font-weight: 600;">
+            <img [src]="getProfileImageUrl(userProfile.profileImage)" alt="Avatar"
+              class="rounded-circle object-fit-cover" style="width: 28px; height: 28px;"
+              onerror="this.src='assets/img/user-avatar.png';">
+            <span class="d-none d-sm-inline">{{ userProfile.fullName || 'Tia Global' }}</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 py-2 mt-2"
+            aria-labelledby="tutoringUserDropdown"
+            style="min-width: 200px; box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;">
+            <li>
+              <a class="dropdown-item py-2 d-flex align-items-center gap-2 text-dark" href="javascript:void(0)"
+                (click)="openEditProfileModal()">
+                <i class="fa-regular fa-user text-muted"></i> Edit Profile
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item py-2 d-flex align-items-center gap-2 text-dark" href="javascript:void(0)"
+                (click)="openChangePasswordModal()">
+                <i class="fa-solid fa-key text-muted"></i> Change Password
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Portal Body Content -->
+    <div class="portal-content-body p-4">
+
+      <!-- ================= TAB 1: ASSIGNMENTS ================= -->
+      <div *ngIf="activeTab === 'assignments'" class="fade-in-content">
+        <!-- Section Heading -->
+        <div
+          class="d-flex justify-content-between align-items-md-center align-items-start flex-column flex-md-row gap-3 mb-4">
+          <div>
+            <h3 class="fw-bold mb-1" style="color: #1F2937;">Coursework & Assignments</h3>
+            <p class="text-muted mb-0">Assignments & coursework for your tutoring program</p>
+          </div>
+          <!-- Subject Filter Pills -->
+          <div class="d-flex gap-2 p-1 bg-white rounded-3 shadow-sm border flex-wrap">
+            <button type="button" class="btn btn-sm px-3 rounded-2 fw-medium transition-all"
+              [ngClass]="selectedSubjectFilter === 'All' ? 'btn-warning text-white' : 'btn-light text-muted'"
+              (click)="setSubjectFilter('All')">All ({{ assignments.length }})</button>
+            <button type="button" *ngFor="let subj of availableSubjects"
+              class="btn btn-sm px-3 rounded-2 fw-medium transition-all"
+              [ngClass]="selectedSubjectFilter === subj ? 'btn-warning text-white' : 'btn-light text-muted'"
+              (click)="setSubjectFilter(subj)">
+              {{ subj }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading state -->
+        <div *ngIf="isLoadingAssignments" class="text-center py-5">
+          <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading assignments...</span>
+          </div>
+          <p class="text-muted mt-2">Loading tutoring assignments...</p>
+        </div>
+
+        <!-- Empty state -->
+        <div *ngIf="!isLoadingAssignments && filteredAssignments.length === 0"
+          class="text-center py-5 bg-white rounded-4 shadow-sm border">
+          <i class="fa-solid fa-clipboard-check fa-3x text-muted mb-3 opacity-50"></i>
+          <h5 class="fw-bold text-dark">No Assignments Found</h5>
+          <p class="text-muted mb-0">You currently have no assignments assigned in this category.</p>
+        </div>
+
+        <!-- Assignments Grid -->
+        <div class="row g-4" *ngIf="!isLoadingAssignments && filteredAssignments.length > 0">
+          <div class="col-xl-6 col-12" *ngFor="let item of filteredAssignments">
+            <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white assignment-hover-card"
+              style="cursor: pointer;" (click)="openDetailsModal(item)">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <span class="badge px-3 py-2 rounded-3 text-uppercase fw-bold"
+                  [ngClass]="item.subject === 'Math' ? 'bg-primary-subtle text-primary border border-primary-subtle' : 'bg-success-subtle text-success border border-success-subtle'">
+                  <i class="fa-solid" [ngClass]="item.subject === 'Math' ? 'fa-calculator' : 'fa-book-open'"></i>
+                  {{ item.subject }}
+                </span>
+                <span class="badge px-3 py-2 rounded-pill fw-semibold" [ngClass]="{
+                    'bg-warning-subtle text-warning-emphasis': item.status === 'Pending',
+                    'bg-info-subtle text-info-emphasis': item.status === 'Submitted',
+                    'bg-success-subtle text-success-emphasis': item.status === 'Graded'
+                  }">
+                  {{ item.status }}
+                </span>
+              </div>
+
+              <h5 class="fw-bold mb-2 text-dark">{{ item.title }}</h5>
+              <p class="text-muted small mb-4"
+                style="line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ item.instructions || item.description }}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto"
+                (click)="$event.stopPropagation()">
+                <div class="text-muted small">
+                  <i class="fa-regular fa-clock me-1 text-warning"></i> Due: <strong>{{ item.dueDate }}</strong>
+                </div>
+                <div>
+                  <span *ngIf="item.score"
+                    class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-3 me-2">
+                    Score: {{ item.score }}
+                  </span>
+                  <button *ngIf="item.status === 'Pending'" (click)="openSubmitModal(item); $event.stopPropagation()"
+                    class="btn btn-sm btn-warning text-white rounded-3 px-3 fw-medium">
+                    <i class="fa-solid fa-arrow-up-from-bracket me-1"></i> Submit Work
+                  </button>
+                  <button *ngIf="item.status === 'Submitted' || item.status === 'Graded'"
+                    (click)="openViewModal(item); $event.stopPropagation()"
+                    class="btn btn-sm btn-light border rounded-3 px-3 text-muted">
+                    <i class="fa-solid fa-eye me-1"></i> View Submission
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ================= TAB 2: PAYMENTS (USD $) ================= -->
+      <div *ngIf="activeTab === 'payments'" class="fade-in-content">
+        <!-- Section Heading -->
+        <div class="mb-4">
+          <h3 class="fw-bold mb-1" style="color: #1F2937;">Tuition & Fee Statements (USD)</h3>
+          <p class="text-muted mb-0">View monthly tutoring billing statements and make secure online payments.</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-dark h-100">
+              <div class="text-muted small fw-medium mb-1">Current Balance Due</div>
+              <h2 class="fw-bold mb-2 text-danger">{{ paymentStats.formatted_balance_due || ('$' +
+                paymentStats.current_balance_due) }}</h2>
+              <div class="d-flex align-items-center text-muted small">
+                <i class="fa-regular fa-calendar-xmark text-danger me-1"></i> {{ paymentStats.due_date_text || 'Due by
+                Sep 10, 2026' }}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-dark h-100">
+              <div class="text-muted small fw-medium mb-1">Total Paid (This Year)</div>
+              <h2 class="fw-bold mb-2 text-success">{{ paymentStats.formatted_total_paid || ('$' +
+                paymentStats.total_paid_this_year) }}</h2>
+              <div class="d-flex align-items-center text-muted small">
+                <i class="fa-solid fa-circle-check text-success me-1"></i> {{ paymentStats.paid_cycles_text || '2
+                Monthly Cycles Paid' }}
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white text-dark h-100">
+              <div class="text-muted small fw-medium mb-1">Monthly Plan Rate</div>
+              <h2 class="fw-bold mb-2 text-primary">{{ paymentStats.formatted_plan_rate || ('$' +
+                paymentStats.monthly_plan_rate + ' /mo') }}</h2>
+              <div class="d-flex align-items-center text-muted small">
+                <i class="fa-solid fa-shield-halved text-primary me-1"></i> {{ paymentStats.plan_description || 'Adult
+                Math & English 1-on-1' }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments Table -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden position-relative">
+          <div *ngIf="isLoadingPayments"
+            class="position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex justify-content-center align-items-center"
+            style="z-index: 10;">
+            <div class="spinner-border text-warning" role="status">
+              <span class="visually-hidden">Loading payments...</span>
+            </div>
+          </div>
+
+          <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="fw-bold mb-0 text-dark">Statement History</h5>
+            <button
+              class="btn btn-warning text-white btn-sm px-3 rounded-3 fw-medium d-inline-flex align-items-center gap-1"
+              [disabled]="isPayingInvoiceId !== null || paymentStats.current_balance_due === 0"
+              (click)="payStatement()">
+              <span *ngIf="isPayingInvoiceId !== null" class="spinner-border spinner-border-sm me-1"
+                role="status"></span>
+              <i *ngIf="isPayingInvoiceId === null" class="fa-solid fa-credit-card me-1"></i>
+              {{ paymentStats.current_balance_due === 0 ? 'Balance Paid' : 'Pay Balance (' +
+              (paymentStats.formatted_balance_due || '$250.00') + ')' }}
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="py-3 px-4 text-muted small fw-semibold text-uppercase">Month / Billing Cycle</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Program & Service</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Amount (USD)</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Status</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Due Date</th>
+                  <th class="py-3 px-4 text-end text-muted small fw-semibold text-uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of statements">
+                  <td class="py-3 px-4 fw-bold text-dark">{{ p.month || p.billing_cycle }}</td>
+                  <td class="py-3 text-muted">{{ p.program_service || p.service }}</td>
+                  <td class="py-3 fw-bold text-dark">{{ p.formatted_amount || ('$' + p.amount) }}</td>
+                  <td class="py-3">
+                    <span class="badge px-3 py-2 rounded-pill fw-semibold"
+                      [ngClass]="p.status === 'Paid' ? 'bg-success-subtle text-success' : 'bg-warning-subtle text-warning-emphasis'">
+                      {{ p.status }}
+                    </span>
+                  </td>
+                  <td class="py-3 text-muted">{{ p.due_date || p.dueDate }}</td>
+                  <td class="py-3 px-4 text-end">
+                    <button *ngIf="p.status !== 'Paid'"
+                      class="btn btn-warning btn-sm text-white rounded-3 px-3 fw-medium d-inline-flex align-items-center gap-1"
+                      [disabled]="isPayingInvoiceId === (p.invoice_id || p.id)" (click)="payStatement(p)">
+                      <span *ngIf="isPayingInvoiceId === (p.invoice_id || p.id)"
+                        class="spinner-border spinner-border-sm me-1" role="status"></span>
+                      <i *ngIf="isPayingInvoiceId !== (p.invoice_id || p.id)" class="fa-solid fa-credit-card me-1"></i>
+                      {{ isPayingInvoiceId === (p.invoice_id || p.id) ? 'Processing...' : 'Pay Now' }}
+                    </button>
+                    <button *ngIf="p.status === 'Paid'"
+                      class="btn btn-outline-secondary btn-sm rounded-3 px-3 d-inline-flex align-items-center gap-1"
+                      (click)="downloadReceipt(p)">
+                      <i class="fa-solid fa-download me-1"></i> Receipt
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="!isLoadingPayments && statements.length === 0">
+                  <td colspan="6" class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-file-invoice text-muted display-6 mb-2"></i>
+                    <p class="mb-0">No statements available.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ================= TAB 3: LEARNER PROFILE ================= -->
+      <div *ngIf="activeTab === 'profile'" class="fade-in-content">
+        <!-- Section Heading -->
+        <div class="mb-4">
+          <h3 class="fw-bold mb-1" style="color: #1F2937;">Learner Profile & Details</h3>
+          <p class="text-muted mb-0">Your personal registration information and enrolled tutoring program specifics.</p>
+        </div>
+
+        <!-- Single Unified Profile Card -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden profile-unified-card">
+          <div class="row g-0">
+            <!-- Left Side: Profile Summary Column -->
+            <div
+              class="col-lg-4 col-xl-4 p-4 p-xl-5 text-center border-end border-light-subtle profile-side-panel d-flex flex-column justify-content-between">
+              <div>
+                <div class="position-relative d-inline-block mx-auto mb-3">
+                  <div class="rounded-circle overflow-hidden shadow-sm border position-relative"
+                    style="width: 96px; height: 96px;">
+                    <img [src]="getProfileImageUrl(userProfile.profileImage)" alt="Learner Avatar"
+                      class="w-100 h-100 object-fit-cover" onerror="this.src='assets/img/user-avatar.png';">
+                  </div>
+                  <button type="button"
+                    class="btn btn-sm btn-warning text-white rounded-circle position-absolute bottom-0 end-0 p-0 d-flex align-items-center justify-content-center shadow-sm"
+                    style="width: 30px; height: 30px;" (click)="openEditProfileModal()" title="Edit Profile">
+                    <i class="fa-solid fa-pen" style="font-size: 11px;"></i>
+                  </button>
+                </div>
+
+                <h5 class="fw-bold text-dark mb-1">{{ userProfile.fullName }}</h5>
+                <p class="text-muted small mb-2">{{ userProfile.program }}</p>
+
+                <div class="d-flex flex-column align-items-center gap-2 mb-3">
+                  <span
+                    class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1-5 rounded-pill fw-semibold small">
+                    <i class="fa-solid fa-graduation-cap me-1"></i> {{ userProfile.gradeLevel || 'Adult Learner' }}
+                  </span>
+                  <span
+                    class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1-5 rounded-pill small">
+                    <i class="fa-solid fa-circle-check me-1"></i> Active Enrolled Learner
+                  </span>
+                </div>
+              </div>
+
+              <!-- Quick Info List -->
+              <div class="text-start border-top pt-4 mt-3">
+                <div class="d-flex justify-content-between py-2 text-muted small border-bottom">
+                  <span>Enrollment Date</span>
+                  <span class="fw-semibold text-dark">{{ userProfile.enrollmentDate }}</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 text-muted small border-bottom">
+                  <span>Portal Type</span>
+                  <span class="fw-semibold text-dark">Adult / Child Tutoring</span>
+                </div>
+                <div class="d-flex justify-content-between py-2 text-muted small">
+                  <span>Account Status</span>
+                  <span class="fw-semibold text-success d-inline-flex align-items-center gap-1">
+                    <span class="rounded-circle bg-success d-inline-block" style="width: 7px; height: 7px;"></span>
+                    Good Standing
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Personal & Contact Information -->
+            <div class="col-lg-8 col-xl-8 p-4 p-xl-5 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+                  <div>
+                    <h5 class="fw-bold mb-1 text-dark">Personal & Contact Information</h5>
+                    <p class="text-muted small mb-0">Review or update your personal account details</p>
+                  </div>
+                  <button type="button"
+                    class="btn btn-outline-warning btn-sm rounded-pill px-3 py-2 fw-semibold d-inline-flex align-items-center gap-2"
+                    (click)="openEditProfileModal()">
+                    <i class="fa-regular fa-pen-to-square"></i> Edit Details
+                  </button>
+                </div>
+
+                <div class="row g-3 g-md-4 mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">Full Name</label>
+                    <div class="input-group">
+                      <span class="input-group-text profile-input-icon"><i class="fa-regular fa-user"></i></span>
+                      <input type="text" class="form-control profile-info-input profile-input-field py-2 ps-2"
+                        [value]="userProfile.fullName" readonly>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">Grade / Learning Level</label>
+                    <div class="input-group">
+                      <span class="input-group-text profile-input-icon"><i
+                          class="fa-solid fa-graduation-cap"></i></span>
+                      <input type="text" class="form-control profile-info-input profile-input-field py-2 ps-2"
+                        [value]="userProfile.gradeLevel || 'Adult Learner / Tutoring'" readonly>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">Email Address</label>
+                    <div class="input-group">
+                      <span class="input-group-text profile-input-icon"><i
+                          class="fa-regular fa-envelope"></i></span>
+                      <input type="email" class="form-control profile-info-input profile-input-field py-2 ps-2"
+                        [value]="userProfile.email" readonly>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label text-muted small fw-semibold">Phone Number</label>
+                    <div class="input-group">
+                      <span class="input-group-text profile-input-icon"><i class="fa-solid fa-phone"></i></span>
+                      <input type="text" class="form-control profile-info-input profile-input-field py-2 ps-2"
+                        [value]="userProfile.phone" readonly>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Academic Program Banner -->
+                <div class="p-3 rounded-3 mt-2" style="background-color: #FFF8F1; border: 1px solid #FFE6CC;">
+                  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="rounded-circle p-2 d-flex align-items-center justify-content-center"
+                        style="background: #FFE8D1; color: #FC800A; width: 42px; height: 42px;">
+                        <i class="fa-solid fa-book-open-reader fs-5"></i>
+                      </div>
+                      <div>
+                        <div class="fw-bold text-dark ct_fs_14">Enrolled Program</div>
+                        <div class="text-muted small">{{ userProfile.program || 'Adult Learning & 1-on-1 Tutoring' }}
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button"
+                      class="btn btn-sm btn-light border rounded-pill px-3 py-1-5 text-dark fw-medium"
+                      (click)="activeTab = 'assignments'">
+                      View Assignments <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Security & Actions Row -->
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-4 border-top mt-4">
+                <div class="text-muted small">
+                  <i class="fa-solid fa-shield-halved text-success me-1"></i> Account is protected and verified
+                </div>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-light border rounded-pill px-3 py-1-5 text-muted small fw-medium"
+                    (click)="openChangePasswordModal()">
+                    <i class="fa-solid fa-key me-1"></i> Change Password
+                  </button>
+                  <button type="button" class="btn btn-light border rounded-pill px-3 py-1-5 text-muted small fw-medium"
+                    (click)="activeTab = 'support'">
+                    <i class="fa-regular fa-circle-question me-1"></i> Get Help
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= TAB 4: HELP & SUPPORT ================= -->
+      <div *ngIf="activeTab === 'support'" class="fade-in-content">
+        <!-- Section Heading -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+          <div>
+            <h3 class="fw-bold mb-1" style="color: #1F2937;">Help & Support Center</h3>
+            <p class="text-muted mb-0">Create support tickets, track issues, and get help from our tutoring support
+              team.</p>
+          </div>
+          <button
+            class="btn btn-warning text-white fw-bold px-4 py-2 rounded-pill shadow-sm d-flex align-items-center gap-2"
+            (click)="openSupportCreateModal()">
+            <i class="fa-solid fa-plus"></i> New Support Ticket
+          </button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+          <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
+              <div
+                class="rounded-circle bg-primary-subtle text-primary p-3 d-flex align-items-center justify-content-center"
+                style="width: 48px; height: 48px;">
+                <i class="fa-solid fa-ticket fs-5"></i>
+              </div>
+              <div>
+                <div class="text-muted small fw-medium">Total Tickets</div>
+                <h3 class="fw-bold mb-0">{{ supportStats.total_tickets }}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
+              <div
+                class="rounded-circle bg-warning-subtle text-warning-emphasis p-3 d-flex align-items-center justify-content-center"
+                style="width: 48px; height: 48px;">
+                <i class="fa-solid fa-hourglass-start fs-5"></i>
+              </div>
+              <div>
+                <div class="text-muted small fw-medium">Open Inquiries</div>
+                <h3 class="fw-bold mb-0">{{ supportStats.open_tickets }}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
+              <div
+                class="rounded-circle bg-info-subtle text-info-emphasis p-3 d-flex align-items-center justify-content-center"
+                style="width: 48px; height: 48px;">
+                <i class="fa-solid fa-arrows-rotate fs-5"></i>
+              </div>
+              <div>
+                <div class="text-muted small fw-medium">In Progress</div>
+                <h3 class="fw-bold mb-0">{{ supportStats.in_progress_tickets }}</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white d-flex flex-row align-items-center gap-3">
+              <div
+                class="rounded-circle bg-success-subtle text-success p-3 d-flex align-items-center justify-content-center"
+                style="width: 48px; height: 48px;">
+                <i class="fa-solid fa-circle-check fs-5"></i>
+              </div>
+              <div>
+                <div class="text-muted small fw-medium">Resolved</div>
+                <h3 class="fw-bold mb-0">{{ supportStats.resolved_tickets }}</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tickets Table Container -->
+        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+          <div class="p-4 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <!-- Filter Tabs -->
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <button class="btn btn-sm rounded-pill px-3 py-2 fw-medium"
+                [class.btn-warning]="selectedSupportFilter === 'all'"
+                [class.text-white]="selectedSupportFilter === 'all'" [class.btn-light]="selectedSupportFilter !== 'all'"
+                [class.border]="selectedSupportFilter !== 'all'" (click)="setSupportFilter('all')">
+                All Tickets ({{ supportStats.total_tickets }})
+              </button>
+              <button class="btn btn-sm rounded-pill px-3 py-2 fw-medium"
+                [class.btn-warning]="selectedSupportFilter === 'open'"
+                [class.text-white]="selectedSupportFilter === 'open'"
+                [class.btn-light]="selectedSupportFilter !== 'open'" [class.border]="selectedSupportFilter !== 'open'"
+                (click)="setSupportFilter('open')">
+                Open ({{ supportStats.open_tickets }})
+              </button>
+              <button class="btn btn-sm rounded-pill px-3 py-2 fw-medium"
+                [class.btn-warning]="selectedSupportFilter === 'in_progress'"
+                [class.text-white]="selectedSupportFilter === 'in_progress'"
+                [class.btn-light]="selectedSupportFilter !== 'in_progress'"
+                [class.border]="selectedSupportFilter !== 'in_progress'" (click)="setSupportFilter('in_progress')">
+                In Progress ({{ supportStats.in_progress_tickets }})
+              </button>
+              <button class="btn btn-sm rounded-pill px-3 py-2 fw-medium"
+                [class.btn-warning]="selectedSupportFilter === 'resolved'"
+                [class.text-white]="selectedSupportFilter === 'resolved'"
+                [class.btn-light]="selectedSupportFilter !== 'resolved'"
+                [class.border]="selectedSupportFilter !== 'resolved'" (click)="setSupportFilter('resolved')">
+                Resolved ({{ supportStats.resolved_tickets }})
+              </button>
+            </div>
+
+            <!-- Search -->
+            <div class="input-group input-group-sm" style="width: 250px;">
+              <input type="text" class="form-control rounded-start-pill ps-3" placeholder="Search tickets..."
+                [(ngModel)]="supportSearchQuery" (keyup.enter)="onSupportSearch()">
+              <button class="btn btn-outline-secondary rounded-end-pill px-3" type="button" (click)="onSupportSearch()">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive position-relative">
+            <div *ngIf="isLoadingSupport"
+              class="position-absolute top-0 start-0 w-100 h-100 bg-white bg-opacity-75 d-flex justify-content-center align-items-center"
+              style="z-index: 5;">
+              <div class="spinner-border text-warning" role="status">
+                <span class="visually-hidden">Loading tickets...</span>
+              </div>
+            </div>
+
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="py-3 px-4 text-muted small fw-semibold text-uppercase">Ticket #</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Subject & Category</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Priority</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Status</th>
+                  <th class="py-3 text-muted small fw-semibold text-uppercase">Date Created</th>
+                  <th class="py-3 px-4 text-end text-muted small fw-semibold text-uppercase">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let t of supportTickets" style="cursor: pointer;" (click)="openSupportThread(t)">
+                  <td class="py-3 px-4 fw-bold text-dark">
+                    <span class="badge bg-light text-dark border px-2 py-1">{{ t.ticket_number }}</span>
+                    <span *ngIf="t.is_unread" class="badge bg-danger rounded-circle p-1 ms-1"
+                      style="width: 8px; height: 8px;"></span>
+                  </td>
+                  <td class="py-3">
+                    <div class="fw-semibold text-dark">{{ t.subject }}</div>
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                      <span class="badge bg-light text-muted border small">{{ t.category }}</span>
+                      <span class="text-muted small text-truncate" style="max-width: 320px;" *ngIf="t.last_message">{{
+                        t.last_message }}</span>
+                    </div>
+                  </td>
+                  <td class="py-3">
+                    <span class="badge text-capitalize px-3 py-1 rounded-pill fw-medium" [ngClass]="{
+                            'bg-danger text-white': t.priority === 'urgent',
+                            'bg-danger-subtle text-danger border border-danger-subtle': t.priority === 'high',
+                            'bg-primary-subtle text-primary border border-primary-subtle': t.priority === 'medium',
+                            'bg-success-subtle text-success border border-success-subtle': t.priority === 'low'
+                          }">
+                      {{ t.priority }}
+                    </span>
+                  </td>
+                  <td class="py-3">
+                    <span class="badge text-uppercase px-3 py-1 rounded-pill fw-semibold" [ngClass]="{
+                            'bg-success-subtle text-success border border-success-subtle': t.status === 'resolved' || t.status === 'closed',
+                            'bg-info-subtle text-info-emphasis border border-info-subtle': t.status === 'in_progress',
+                            'bg-warning-subtle text-warning-emphasis border border-warning-subtle': t.status === 'open'
+                          }">
+                      {{ t.status_label || t.status }}
+                    </span>
+                  </td>
+                  <td class="py-3 text-muted small">
+                    {{ formatSupportDate(t.created_at) }}
+                  </td>
+                  <td class="py-3 px-4 text-end" (click)="$event.stopPropagation()">
+                    <button class="btn btn-outline-primary btn-sm rounded-pill px-3" (click)="openSupportThread(t)">
+                      <i class="fa-regular fa-message me-1"></i> View Thread ({{ t.total_messages || 1 }})
+                    </button>
+                  </td>
+                </tr>
+
+                <tr *ngIf="!isLoadingSupport && supportTickets.length === 0">
+                  <td colspan="6" class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-ticket-simple display-6 text-muted mb-3 d-block"></i>
+                    <h5 class="fw-semibold text-dark mb-1">No Support Tickets</h5>
+                    <p class="text-muted small mb-3">Have any questions about coursework, tutor sessions, or billing?
+                      Submit a ticket.</p>
+                    <button class="btn btn-warning text-white btn-sm px-4 rounded-pill"
+                      (click)="openSupportCreateModal()">
+                      <i class="fa-solid fa-plus me-1"></i> Create Support Ticket
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ================= SUPPORT CREATE MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showSupportCreateModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 border-0 shadow-lg">
+      <div class="modal-header border-bottom p-4">
+        <div>
+          <h5 class="modal-title fw-bold text-dark mb-1">
+            <i class="fa-solid fa-ticket text-warning me-2"></i> Create Support Ticket
+          </h5>
+          <p class="text-muted small mb-0">Describe your question or issue for the Tutoring Support Team.</p>
+        </div>
+        <button type="button" class="btn-close" (click)="closeSupportCreateModal()"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-semibold text-dark small mb-1">Ticket Subject <span
+                class="text-danger">*</span></label>
+            <input type="text" class="form-control rounded-3 py-2"
+              placeholder="e.g. Question about upcoming Math tutorial timing" [(ngModel)]="newSupportTicket.subject">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold text-dark small mb-1">Category <span
+                class="text-danger">*</span></label>
+            <select class="form-select rounded-3 py-2" [(ngModel)]="newSupportTicket.category">
+              <option *ngFor="let cat of supportCategories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-semibold text-dark small mb-1">Priority</label>
+            <select class="form-select rounded-3 py-2" [(ngModel)]="newSupportTicket.priority">
+              <option *ngFor="let p of supportPriorities" [value]="p.value">{{ p.label }}</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label fw-semibold text-dark small mb-1">Detailed Message <span
+                class="text-danger">*</span></label>
+            <textarea class="form-control rounded-3 p-3" rows="5"
+              placeholder="Please describe your inquiry, error, or request in detail..."
+              [(ngModel)]="newSupportTicket.message"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-top p-3 bg-light rounded-bottom-4 d-flex justify-content-between">
+        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" (click)="closeSupportCreateModal()"
+          [disabled]="isSubmittingSupport">Cancel</button>
+        <button type="button"
+          class="btn btn-warning text-white fw-bold rounded-pill px-4 d-flex align-items-center gap-2"
+          (click)="submitSupportTicket()" [disabled]="isSubmittingSupport">
+          <span *ngIf="isSubmittingSupport" class="spinner-border spinner-border-sm" role="status"></span>
+          {{ isSubmittingSupport ? 'Submitting...' : 'Submit Ticket' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SUPPORT THREAD MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showSupportThreadModal && selectedSupportTicket" tabindex="-1"
+  style="background: rgba(0,0,0,0.6); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content rounded-4 border-0 shadow-lg" style="height: 85vh;">
+
+      <div class="modal-header border-bottom p-4 bg-light">
+        <div class="w-100">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge bg-dark text-white">{{ selectedSupportTicket.ticket_number }}</span>
+              <span class="badge text-capitalize bg-primary-subtle text-primary border border-primary-subtle">{{
+                selectedSupportTicket.priority }}</span>
+              <span class="badge text-uppercase bg-warning-subtle text-warning-emphasis border border-warning-subtle">{{
+                selectedSupportTicket.status_label || selectedSupportTicket.status }}</span>
+            </div>
+            <button type="button" class="btn-close" (click)="closeSupportThreadModal()"></button>
+          </div>
+          <h5 class="fw-bold text-dark mb-1">{{ selectedSupportTicket.subject }}</h5>
+          <span class="text-muted small"><i class="fa-solid fa-folder me-1"></i> {{ selectedSupportTicket.category }} •
+            Opened on {{ formatSupportDate(selectedSupportTicket.created_at) }}</span>
+        </div>
+      </div>
+
+      <div class="modal-body p-4 bg-light-subtle d-flex flex-column gap-3 overflow-y-auto">
+        <div *ngIf="isLoadingSupportThread" class="text-center py-4">
+          <div class="spinner-border text-warning" role="status">
+            <span class="visually-hidden">Loading thread...</span>
+          </div>
+        </div>
+
+        <div *ngFor="let msg of selectedSupportTicket.messages" class="d-flex gap-3"
+          [class.justify-content-end]="msg.is_me" [class.justify-content-start]="!msg.is_me">
+          <div *ngIf="!msg.is_me"
+            class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm"
+            style="width: 40px; height: 40px;">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+
+          <div class="card border-0 shadow-sm rounded-4 p-3" [style.max-width]="'75%'" [class.bg-warning]="msg.is_me"
+            [class.text-white]="msg.is_me" [class.bg-white]="!msg.is_me" [class.text-dark]="!msg.is_me">
+            <div class="d-flex justify-content-between align-items-center gap-3 mb-1">
+              <span class="fw-bold small" [class.text-white]="msg.is_me" [class.text-dark]="!msg.is_me">
+                {{ msg.sender_name || (msg.is_admin ? 'TIA Support Team' : 'You') }}
+                <span *ngIf="msg.is_admin" class="badge bg-primary text-white ms-1 small"
+                  style="font-size: 10px;">Support Staff</span>
+              </span>
+              <span class="small" [class.text-white-50]="msg.is_me" [class.text-muted]="!msg.is_me"
+                style="font-size: 11px;">
+                {{ formatSupportDate(msg.created_at) }}
+              </span>
+            </div>
+            <p class="mb-0" style="white-space: pre-wrap; font-size: 14px;">{{ msg.message }}</p>
+          </div>
+
+          <div *ngIf="msg.is_me"
+            class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm"
+            style="width: 40px; height: 40px;">
+            <i class="fa-solid fa-user"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer border-top p-3 bg-white">
+        <div class="w-100">
+          <div class="d-flex gap-2">
+            <textarea class="form-control rounded-3" rows="2" placeholder="Write a reply to support staff..."
+              [(ngModel)]="supportReplyMessage" (keyup.ctrl.enter)="sendSupportReply()"></textarea>
+            <button
+              class="btn btn-warning text-white fw-bold px-4 rounded-3 d-flex align-items-center justify-content-center gap-1"
+              (click)="sendSupportReply()" [disabled]="isSendingSupportReply || !supportReplyMessage.trim()">
+              <span *ngIf="isSendingSupportReply" class="spinner-border spinner-border-sm" role="status"></span>
+              <i *ngIf="!isSendingSupportReply" class="fa-solid fa-paper-plane"></i>
+              <span class="d-none d-md-inline">{{ isSendingSupportReply ? 'Sending...' : 'Send' }}</span>
+            </button>
+          </div>
+          <!-- <div class="text-muted mt-1 small" style="font-size: 11px;">
+            Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send reply.
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SUBMIT WORK MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showSubmitModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold text-dark">Submit Homework / Assignment</h5>
+        <button type="button" class="btn-close" (click)="closeSubmitModal()"></button>
+      </div>
+      <div class="modal-body py-4">
+        <div class="mb-3 p-3 bg-light rounded-3">
+          <div class="fw-bold text-dark">{{ selectedAssignmentForSubmit?.title }}</div>
+          <div class="text-muted small">Subject: {{ selectedAssignmentForSubmit?.subject }} | Due: {{
+            selectedAssignmentForSubmit?.dueDate }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Submission Notes / Answer Text</label>
+          <textarea class="form-control rounded-3" rows="4"
+            placeholder="e.g. I have practiced verses 1 to 15 / solved equations..."
+            [(ngModel)]="submissionText"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Attach Homework File (Audio, Image, PDF, etc.)</label>
+          <input type="file" class="form-control rounded-3" (change)="onFileSelected($event)">
+          <div class="text-muted small mt-1" *ngIf="selectedSubmitFile">Selected: {{ selectedSubmitFile.name }}</div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeSubmitModal()"
+          [disabled]="isSubmitting">Cancel</button>
+        <button type="button" class="btn btn-warning text-white rounded-3 px-4 fw-medium" (click)="submitAssignment()"
+          [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting"><i class="fa-solid fa-paper-plane me-1"></i> Submit Assignment</span>
+          <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-1" role="status"></span>
+          <span *ngIf="isSubmitting">Submitting...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW SUBMISSION MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showViewModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold text-dark">Assignment Details & Submission</h5>
+        <button type="button" class="btn-close" (click)="closeViewModal()"></button>
+      </div>
+      <div class="modal-body py-4">
+        <div class="mb-3 p-3 bg-light rounded-3">
+          <div class="fw-bold text-dark">{{ viewingAssignment?.title }}</div>
+          <div class="text-muted small">Status: <span class="badge bg-success-subtle text-success">{{
+              viewingAssignment?.status }}</span></div>
+        </div>
+
+        <div class="mb-3" *ngIf="viewingAssignment?.score">
+          <label class="form-label fw-semibold text-dark small">Score / Grade</label>
+          <div class="p-2 bg-success-subtle text-success rounded-3 fw-bold">{{ viewingAssignment?.score }}</div>
+        </div>
+
+        <div class="mb-3" *ngIf="viewingAssignment?.submission_text">
+          <label class="form-label fw-semibold text-dark small">Your Submission Notes</label>
+          <div class="p-3 bg-light rounded-3 text-dark small" style="white-space: pre-wrap;">{{
+            viewingAssignment?.submission_text }}</div>
+        </div>
+
+        <div class="mb-3" *ngIf="viewingAssignment?.attachment_url">
+          <label class="form-label fw-semibold text-dark small">Uploaded Attachment</label>
+          <div>
+            <a [href]="getAttachmentFullUrl(viewingAssignment?.attachment_url)" target="_blank"
+              class="btn btn-sm btn-outline-primary rounded-3">
+              <i class="fa-solid fa-download me-1"></i> View / Download File
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeViewModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ASSIGNMENT DETAILS MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showDetailsModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.55); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-bottom pb-3">
+        <div>
+          <span class="badge px-3 py-2 rounded-3 text-uppercase fw-bold mb-2 d-inline-block"
+            [ngClass]="selectedAssignmentForDetails?.subject === 'Math' ? 'bg-primary-subtle text-primary border border-primary-subtle' : 'bg-success-subtle text-success border border-success-subtle'">
+            {{ selectedAssignmentForDetails?.subject }}
+          </span>
+          <h4 class="modal-title fw-bold text-dark">{{ selectedAssignmentForDetails?.title }}</h4>
+        </div>
+        <button type="button" class="btn-close" (click)="closeDetailsModal()"></button>
+      </div>
+      <div class="modal-body py-4">
+        <!-- Info Grid -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <div class="text-muted small fw-semibold">Status</div>
+              <span class="badge px-3 py-1 rounded-pill mt-1" [ngClass]="{
+                  'bg-warning-subtle text-warning-emphasis': selectedAssignmentForDetails?.status === 'Pending',
+                  'bg-info-subtle text-info-emphasis': selectedAssignmentForDetails?.status === 'Submitted',
+                  'bg-success-subtle text-success-emphasis': selectedAssignmentForDetails?.status === 'Graded'
+                }">
+                {{ selectedAssignmentForDetails?.status }}
+              </span>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <div class="text-muted small fw-semibold">Due Date</div>
+              <div class="fw-bold text-dark mt-1">
+                <i class="fa-regular fa-calendar me-1 text-warning"></i> {{ selectedAssignmentForDetails?.dueDate }}
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 bg-light rounded-3">
+              <div class="text-muted small fw-semibold">Total Points / Score</div>
+              <div class="fw-bold text-dark mt-1">
+                {{ selectedAssignmentForDetails?.score || (selectedAssignmentForDetails?.total_points ?
+                selectedAssignmentForDetails?.total_points + ' Points' : '100 Points') }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Instructions -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-dark mb-2">Instructions & Requirements</h6>
+          <div class="p-3 bg-light rounded-3 text-dark" style="white-space: pre-wrap; line-height: 1.7;">
+            {{ selectedAssignmentForDetails?.instructions || selectedAssignmentForDetails?.description || 'No detailed
+            instructions provided.' }}
+          </div>
+        </div>
+
+        <!-- Teacher's Attached Worksheet / Material -->
+        <div class="mb-3" *ngIf="selectedAssignmentForDetails?.attachment_url">
+          <h6 class="fw-bold text-dark mb-2">Attached Material / Worksheet</h6>
+          <div class="p-3 border rounded-3 d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-file-lines fa-2x text-warning"></i>
+              <div>
+                <div class="fw-semibold text-dark">Assignment Worksheet / Document</div>
+                <div class="text-muted small">Download and complete assignment material</div>
+              </div>
+            </div>
+            <a [href]="getAttachmentFullUrl(selectedAssignmentForDetails?.attachment_url)" target="_blank"
+              class="btn btn-sm btn-outline-warning rounded-3 px-3">
+              <i class="fa-solid fa-download me-1"></i> Download
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer border-top pt-3">
+        <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= EDIT PROFILE MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showEditProfileModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold text-dark">
+          <i class="fa-regular fa-user me-2 text-warning"></i> Edit Profile
+        </h5>
+        <button type="button" class="btn-close" (click)="closeEditProfileModal()"></button>
+      </div>
+      <div class="modal-body py-3">
+        <!-- Profile Image Avatar Upload with Preview -->
+        <div class="d-flex flex-column align-items-center mb-3">
+          <div class="position-relative" style="width: 84px; height: 84px;">
+            <img [src]="profileImagePreview || getProfileImageUrl(userProfile.profileImage)" alt="Avatar Preview"
+              class="rounded-circle object-fit-cover w-100 h-100 border shadow-sm"
+              onerror="this.src='assets/img/user-avatar.png';">
+            <label for="tutoringAvatarInput"
+              class="position-absolute bottom-0 end-0 bg-warning text-white rounded-circle shadow-sm d-flex align-items-center justify-content-center"
+              style="width: 28px; height: 28px; cursor: pointer;" title="Upload Photo">
+              <i class="fa-solid fa-camera" style="font-size: 13px;"></i>
+            </label>
+            <input type="file" id="tutoringAvatarInput" class="d-none" accept="image/*"
+              (change)="onProfileImageSelected($event)">
+          </div>
+          <small class="text-muted mt-2" style="font-size: 12px;">Click camera icon to change photo</small>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label class="form-label fw-semibold text-dark small">First Name *</label>
+            <input type="text" class="form-control rounded-3" placeholder="e.g. Zayd"
+              [(ngModel)]="editProfileData.firstName">
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-semibold text-dark small">Last Name</label>
+            <input type="text" class="form-control rounded-3" placeholder="e.g. Al-Hassan"
+              [(ngModel)]="editProfileData.lastName">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Phone Number</label>
+          <input type="tel" class="form-control rounded-3" placeholder="e.g. 9876500001"
+            [(ngModel)]="editProfileData.phone">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Grade / Learning Level</label>
+          <select class="form-select rounded-3 py-2" [(ngModel)]="editProfileData.gradeLevel">
+            <option value="" disabled>Select Grade / Learning Level</option>
+            <option *ngFor="let grade of gradeOptions" [value]="grade">{{ grade }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeEditProfileModal()"
+          [disabled]="isUpdatingProfile">Cancel</button>
+        <button type="button" class="btn btn-warning text-white rounded-3 px-4 fw-medium" (click)="saveProfile()"
+          [disabled]="isUpdatingProfile">
+          <span *ngIf="!isUpdatingProfile"><i class="fa-solid fa-check me-1"></i> Save Changes</span>
+          <span *ngIf="isUpdatingProfile" class="spinner-border spinner-border-sm me-1" role="status"></span>
+          <span *ngIf="isUpdatingProfile">Saving...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CHANGE PASSWORD MODAL ================= -->
+<div class="modal fade show d-block" *ngIf="showChangePasswordModal" tabindex="-1"
+  style="background: rgba(0,0,0,0.5); z-index: 1050;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold text-dark">
+          <i class="fa-solid fa-key me-2 text-warning"></i> Change Password
+        </h5>
+        <button type="button" class="btn-close" (click)="closeChangePasswordModal()"></button>
+      </div>
+      <div class="modal-body py-3">
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Current Password</label>
+          <input type="password" class="form-control rounded-3" placeholder="Enter current password"
+            [(ngModel)]="changePasswordData.currentPassword">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">New Password</label>
+          <input type="password" class="form-control rounded-3" placeholder="At least 6 characters"
+            [(ngModel)]="changePasswordData.newPassword">
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold text-dark small">Confirm New Password</label>
+          <input type="password" class="form-control rounded-3" placeholder="Re-enter new password"
+            [(ngModel)]="changePasswordData.confirmPassword">
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light rounded-3 px-4" (click)="closeChangePasswordModal()"
+          [disabled]="isChangingPassword">Cancel</button>
+        <button type="button" class="btn btn-warning text-white rounded-3 px-4 fw-medium"
+          (click)="submitChangePassword()" [disabled]="isChangingPassword">
+          <span *ngIf="!isChangingPassword"><i class="fa-solid fa-lock me-1"></i> Update Password</span>
+          <span *ngIf="isChangingPassword" class="spinner-border spinner-border-sm me-1" role="status"></span>
+          <span *ngIf="isChangingPassword">Updating...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

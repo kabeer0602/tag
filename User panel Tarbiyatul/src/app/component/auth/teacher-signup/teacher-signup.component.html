@@ -1,0 +1,354 @@
+<div class="auth-wrapper">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="auth-card-container">
+
+          <div class="ct_auth_white_bg">
+            <!-- Title & Subtitle (Hidden in Success Step) -->
+            <div *ngIf="currentStep < 3" class="auth-page-header">
+              <h1 class="auth-title">Create an Account</h1>
+              <p class="auth-subtitle opacity-50">Create your teacher account by providing your personal and
+                professional information.</p>
+            </div>
+
+            <!-- Step Progress Indicator (Hidden in Success Step) -->
+            <div *ngIf="currentStep < 3" class="step-progress-indicator">
+
+              <!-- Step 1 Circle -->
+              <div class="step-progress-item" [ngClass]="{ 'active': currentStep >= 1 }">
+                <div class="step-circle" [ngClass]="{ 'completed': currentStep > 1 }">
+                  <i *ngIf="currentStep > 1" class="fa-solid fa-check"></i>
+                  <span *ngIf="currentStep === 1">1</span>
+                </div>
+                <div class="step-label-container">
+                  <span class="step-label-title">Personal</span>
+                  <span class="step-label-sub">Information</span>
+                </div>
+              </div>
+
+              <!-- Connector Line -->
+              <div class="step-connector" [ngClass]="{ 'active': currentStep >= 2 }"></div>
+
+              <!-- Step 2 Circle -->
+              <div class="step-progress-item" [ngClass]="{ 'active': currentStep >= 2 }">
+                <div class="step-circle" [ngClass]="{ 'inactive': currentStep < 2 }">
+                  <span>2</span>
+                </div>
+                <div class="step-label-container">
+                  <span class="step-label-title">Professional</span>
+                  <span class="step-label-sub">Information</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Main Card Body -->
+            <div class="signup-card">
+
+              <!-- Form steps -->
+              <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" novalidate>
+
+                <!-- ================== STEP 1: PERSONAL INFORMATION ================== -->
+                <div *ngIf="currentStep === 1">
+                  <h2 class="step-card-title mb-4">Personal Information</h2>
+
+                  <div class="row">
+                    <!-- First Name -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="firstName" class="form-label">First Name</label>
+                      <input type="text" id="firstName" formControlName="firstName" class="form-control-custom"
+                        placeholder="eg. Ahmed"
+                        [ngClass]="{ 'is-invalid-custom': f['firstName'].invalid && (f['firstName'].touched || submitted) }" />
+                      <div *ngIf="f['firstName'].invalid && (f['firstName'].touched || submitted)" class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> First Name is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="lastName" class="form-label">Last Name</label>
+                      <input type="text" id="lastName" formControlName="lastName" class="form-control-custom"
+                        placeholder="eg. Khan"
+                        [ngClass]="{ 'is-invalid-custom': f['lastName'].invalid && (f['lastName'].touched || submitted) }" />
+                      <div *ngIf="f['lastName'].invalid && (f['lastName'].touched || submitted)" class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Last Name is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="phone" class="form-label">Phone Number</label>
+                      <div class="phone-input-wrapper position-relative">
+                        <div class="phone-input-group">
+                          <button type="button" class="phone-prefix-btn" (click)="toggleCountryDropdown($event)">
+                            <span>{{ signupForm.value.countryCode || '+1' }}</span>
+                            <i class="fa-solid fa-chevron-down ms-2 small-chevron" [class.rotate-180]="isCountryDropdownOpen"></i>
+                          </button>
+                          <input type="text" id="phone" formControlName="phone" class="form-control-custom phone-input"
+                            placeholder="50XXXXXXX"
+                            [ngClass]="{ 'is-invalid-custom': f['phone'].invalid && (f['phone'].touched || submitted) }" />
+                        </div>
+
+                        <!-- Custom Country Picker Dropdown -->
+                        <div class="country-dropdown-menu shadow-lg rounded-3" *ngIf="isCountryDropdownOpen" (click)="$event.stopPropagation()">
+                          <div class="p-2 border-bottom bg-light">
+                            <div class="input-group input-group-sm">
+                              <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-magnifying-glass text-muted small"></i></span>
+                              <input type="text" class="form-control border-start-0 ps-0 bg-white" placeholder="Search country or code..." [(ngModel)]="countrySearchQuery" [ngModelOptions]="{standalone: true}" (click)="$event.stopPropagation()">
+                            </div>
+                          </div>
+                          <div class="country-list-scroll">
+                            <div *ngFor="let c of filteredCountryCodes" 
+                                 class="country-option-item d-flex align-items-center justify-content-between px-3 py-2" 
+                                 [class.active-country]="signupForm.value.countryCode === c.code"
+                                 (click)="selectCountryCode(c.code)">
+                              <span class="country-name small text-dark">{{ c.name }}</span>
+                              <span class="badge bg-light text-dark border small fw-bold">{{ c.code }}</span>
+                            </div>
+                            <div *ngIf="filteredCountryCodes.length === 0" class="text-center py-3 text-muted small">
+                              No country found
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div *ngIf="f['phone'].invalid && (f['phone'].touched || submitted)" class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Phone Number is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="email" class="form-label">Email Address</label>
+                      <input type="email" id="email" formControlName="email" class="form-control-custom"
+                        placeholder="eg. ahmed.khan@email.com"
+                        [ngClass]="{ 'is-invalid-custom': f['email'].invalid && (f['email'].touched || submitted) }" />
+                      <div *ngIf="f['email'].invalid && (f['email'].touched || submitted)" class="error-msg">
+                        <span *ngIf="f['email'].errors?.['required']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Email address is required
+                        </span>
+                        <span *ngIf="f['email'].errors?.['email']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Please enter a valid email address
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="dob" class="form-label">Date of Birth</label>
+                      <input type="date" [max]="maxDate" id="dob" formControlName="dob" class="form-control-custom date-input"
+                        [ngClass]="{ 'is-invalid-custom': f['dob'].invalid && (f['dob'].touched || submitted) }" />
+                      <div *ngIf="f['dob'].invalid && (f['dob'].touched || submitted)" class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Date of Birth is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="gender" class="form-label">Gender</label>
+                      <div class="select-container">
+                        <select id="gender" formControlName="gender" class="form-control-custom select-custom">
+                          <option value="Male">Male</option>
+                          <option value="Female">Female</option>
+                        </select>
+                        <span class="select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                      </div>
+                      <div *ngIf="f['gender'].invalid && (f['gender'].touched || submitted)" class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Gender is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="col-md-12 form-group mb-4">
+                      <label for="password" class="form-label">Password</label>
+                      <div class="input-container">
+                        <input [type]="showPassword ? 'text' : 'password'" id="password" formControlName="password"
+                          class="form-control-custom" placeholder="••••••••"
+                          [ngClass]="{ 'is-invalid-custom': f['password'].invalid && (f['password'].touched || submitted) }" />
+                        <button type="button" class="password-toggle-btn" (click)="togglePasswordVisibility()"
+                          aria-label="Toggle password visibility">
+                          <i class="fa-regular" [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                        </button>
+                      </div>
+                      <div *ngIf="f['password'].invalid && (f['password'].touched || submitted)" class="error-msg">
+                        <span *ngIf="f['password'].errors?.['required']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Password is required
+                        </span>
+                        <span *ngIf="f['password'].errors?.['minlength']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Password must be at least 6 characters
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 1 Footer Action -->
+                  <div class="d-flex justify-content-end mt-4">
+                    <button type="button" class="action-btn next-btn" (click)="nextStep()">
+                      Next <i class="fa-solid fa-chevron-right ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ================== STEP 2: PROFESSIONAL INFORMATION ================== -->
+                <div *ngIf="currentStep === 2">
+                  <h2 class="step-card-title mb-4">Professional Information</h2>
+
+                  <div class="row">
+                    <!-- Qualification -->
+                    <div class="col-md-12 form-group mb-4">
+                      <label for="qualification" class="form-label">Qualification</label>
+                      <input type="text" id="qualification" formControlName="qualification" class="form-control-custom"
+                        placeholder="eg. M.Ed in Education"
+                        [ngClass]="{ 'is-invalid-custom': f['qualification'].invalid && (f['qualification'].touched || submitted) }" />
+                      <div *ngIf="f['qualification'].invalid && (f['qualification'].touched || submitted)"
+                        class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Qualification is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Teaching Experience Years -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="experienceYears" class="form-label">Teaching Experience (Years)</label>
+                      <input type="number" id="experienceYears" formControlName="experienceYears"
+                        class="form-control-custom" placeholder="eg. 5"
+                        [ngClass]="{ 'is-invalid-custom': f['experienceYears'].invalid && (f['experienceYears'].touched || submitted) }" />
+                      <div *ngIf="f['experienceYears'].invalid && (f['experienceYears'].touched || submitted)"
+                        class="error-msg">
+                        <span *ngIf="f['experienceYears'].errors?.['required']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Teaching Experience is required
+                        </span>
+                        <span *ngIf="f['experienceYears'].errors?.['pattern']">
+                          <i class="fa-solid fa-circle-info me-1"></i> Experience must be a positive number
+                        </span>
+                      </div>
+                    </div>
+
+                    <!-- Specialization -->
+                    <div class="col-md-6 form-group mb-4">
+                      <label for="specialization" class="form-label">Specialization</label>
+                      <input type="text" id="specialization" formControlName="specialization"
+                        class="form-control-custom" placeholder="eg. Maths, Science"
+                        [ngClass]="{ 'is-invalid-custom': f['specialization'].invalid && (f['specialization'].touched || submitted) }" />
+                      <div *ngIf="f['specialization'].invalid && (f['specialization'].touched || submitted)"
+                        class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Specialization is required</span>
+                      </div>
+                    </div>
+
+                    <!-- Teaching Grade -->
+                    <div class="col-md-12 form-group mb-4">
+                      <label for="teachingGrade" class="form-label">Teaching Grade</label>
+                      <div class="select-container">
+                        <select id="teachingGrade" formControlName="teachingGrade"
+                          class="form-control-custom select-custom"
+                          [ngClass]="{ 'is-invalid-custom': f['teachingGrade'].invalid && (f['teachingGrade'].touched || submitted) }">
+                          <option value="" disabled selected>Select Teaching Grade</option>
+                          <option *ngFor="let grade of gradeLevels" [value]="grade">{{ grade }}</option>
+                        </select>
+                        <span class="select-arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                      </div>
+                      <div *ngIf="f['teachingGrade'].invalid && (f['teachingGrade'].touched || submitted)"
+                        class="error-msg">
+                        <span><i class="fa-solid fa-circle-info me-1"></i> Teaching Grade is required</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Alert error messages -->
+                  <div *ngIf="errorMessage" class="alert alert-danger custom-alert mb-4">
+                    <i class="fa-solid fa-circle-exclamation me-2"></i> {{ errorMessage }}
+                  </div>
+
+                  <!-- Step 2 Footer Actions -->
+                  <div class="d-flex justify-content-between align-items-center mt-4">
+                    <button type="button" class="action-btn back-btn" (click)="prevStep()">
+                      <i class="fa-solid fa-chevron-left me-2"></i> Back
+                    </button>
+                    <button type="submit" class="auth-btn-primary" style="width: auto; padding: 0 35px;">
+                      <span *ngIf="!isLoading">Submit Application</span>
+                      <span *ngIf="isLoading" class="spinner-container">
+                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Submitting...
+                      </span>
+                    </button>
+                  </div>
+                  <p class="review-hint-text text-center mt-4" style="font-size: 13px; color: #8A8A8D;">
+                    After submission, your application will be reviewed.
+                  </p>
+                </div>
+
+              </form>
+
+              <!-- ================== STEP 3: SUCCESS VIEW ================== -->
+              <div *ngIf="currentStep === 3" class="success-screen-container text-center py-4">
+
+                <!-- Checkmark Circle -->
+                <div class="success-check-icon mb-4">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+
+                <h2 class="success-title mb-2">Application Submitted Successfully</h2>
+                <p class="success-subtitle mb-4">Your application has been received and is currently under review.</p>
+
+                <!-- Highlight peach card -->
+                <div class="success-details-card">
+                  <p class="success-details-text mb-3">
+                    Once approved, login credentials will be sent to your registered email address. Approval may take
+                    1–2 business days.
+                  </p>
+                  <div class="success-confirmation-badge">
+                    <i class="fa-regular fa-envelope me-2"></i> Confirmation sent to: {{ signupForm.value.email }}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Sign In Redirection (Hidden on Success Step) -->
+          <div *ngIf="currentStep < 3" class="auth-footer mt-4 text-center">
+            Already have an account? <a routerLink="/login" class="auth-link">Log In</a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= MODAL: ACCOUNT ALREADY EXISTS ================= -->
+<div class="modal fade show d-block" *ngIf="showDuplicateEmailModal" tabindex="-1" style="background: rgba(0,0,0,0.6); z-index: 1060; backdrop-filter: blur(4px);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 460px;">
+    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden text-center p-4">
+      
+      <!-- Warning Icon Circle -->
+      <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" 
+           style="width: 76px; height: 76px; background-color: #FFF3E0; color: #FC800A;">
+        <i class="fa-solid fa-user-xmark fs-2"></i>
+      </div>
+
+      <!-- Title -->
+      <h4 class="fw-bold text-dark mb-2">Account Already Registered</h4>
+
+      <!-- Description -->
+      <p class="text-muted small mb-4" style="line-height: 1.6;">
+        An account associated with <strong class="text-dark">{{ duplicateEmailAddress }}</strong> already exists in our system.
+        Please sign in directly or use another email address to register.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="d-flex flex-column gap-2">
+        <a routerLink="/login" class="btn btn-warning text-white fw-bold py-2 rounded-pill shadow-sm d-flex align-items-center justify-content-center gap-2">
+          <i class="fa-solid fa-right-to-bracket"></i> Login to Existing Account
+        </a>
+        <button type="button" class="btn btn-light border py-2 rounded-pill text-dark fw-medium" (click)="closeDuplicateModalAndEditEmail()">
+          <i class="fa-solid fa-pen-to-square me-1"></i> Edit Email Address
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

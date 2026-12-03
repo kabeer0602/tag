@@ -1,0 +1,206 @@
+<div class="ct_dashbaord_middle mt-4 mb-5 ct_px_28">
+
+  <!-- Page Header -->
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
+    <div>
+      <h4 class="ct_fs_24 ct_fw_700 mb-1 text-dark">Admin Dashboard</h4>
+      <p class="ct_fs_15 ct_text_para mb-0">Monitor and manage your school's daily operations, enrollments, and events.
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats Cards Row -->
+  <div class="row g-3 mb-4">
+    <!-- Card 1: Total Students -->
+    <div class="col-xl-3 col-sm-6">
+      <div class="p-4 h-100 position-relative overflow-hidden"
+        style="background:linear-gradient(135deg,#0267EB,#0251C4);border-radius:18px;box-shadow:0 6px 20px rgba(2,103,235,0.25);">
+        <div class="position-absolute"
+          style="top:-15px;right:-15px;width:80px;height:80px;background:rgba(255,255,255,0.08);border-radius:50%;">
+        </div>
+        <p class="text-white mb-1 ct_fs_12 fw-semibold" style="opacity:.8;letter-spacing:.5px;">TOTAL LEARNERS</p>
+        <h2 class="text-white ct_fw_700 mb-1" style="font-size:38px;line-height:1;">{{ (stats.total_students || 0) |
+          number }}</h2>
+        <small class="text-white" style="opacity:.7;font-size:12px;"><i
+            class="fa-solid fa-graduation-cap me-1"></i>Enrolled learners</small>
+      </div>
+    </div>
+
+    <!-- Card 2: Total Teachers -->
+    <div class="col-xl-3 col-sm-6">
+      <div class="p-4 h-100 position-relative overflow-hidden"
+        style="background:linear-gradient(135deg,#00B536,#00932C);border-radius:18px;box-shadow:0 6px 20px rgba(0,181,54,0.25);">
+        <div class="position-absolute"
+          style="top:-15px;right:-15px;width:80px;height:80px;background:rgba(255,255,255,0.08);border-radius:50%;">
+        </div>
+        <p class="text-white mb-1 ct_fs_12 fw-semibold" style="opacity:.8;letter-spacing:.5px;">TOTAL TEACHERS</p>
+        <h2 class="text-white ct_fw_700 mb-1" style="font-size:38px;line-height:1;">{{ (stats.total_teachers || 0) |
+          number }}</h2>
+        <small class="text-white" style="opacity:.7;font-size:12px;"><i
+            class="fa-solid fa-chalkboard-user me-1"></i>Active instructors</small>
+      </div>
+    </div>
+
+    <!-- Card 3: Upcoming Events -->
+    <div class="col-xl-3 col-sm-6">
+      <div class="p-4 h-100 position-relative overflow-hidden"
+        style="background:linear-gradient(135deg,#FC800A,#E56B00);border-radius:18px;box-shadow:0 6px 20px rgba(252,128,10,0.25);">
+        <div class="position-absolute"
+          style="top:-15px;right:-15px;width:80px;height:80px;background:rgba(255,255,255,0.08);border-radius:50%;">
+        </div>
+        <p class="text-white mb-1 ct_fs_12 fw-semibold" style="opacity:.8;letter-spacing:.5px;">UPCOMING EVENTS</p>
+        <h2 class="text-white ct_fw_700 mb-1" style="font-size:38px;line-height:1;">{{ (stats.upcoming_events || 0) |
+          number }}</h2>
+        <small class="text-white" style="opacity:.7;font-size:12px;"><i
+            class="fa-solid fa-calendar-check me-1"></i>Scheduled events</small>
+      </div>
+    </div>
+
+    <!-- Card 4: Announcements -->
+    <div class="col-xl-3 col-sm-6">
+      <div class="p-4 h-100 position-relative overflow-hidden"
+        style="background:linear-gradient(135deg,#6366F1,#4F46E5);border-radius:18px;box-shadow:0 6px 20px rgba(99,102,241,0.25);">
+        <div class="position-absolute"
+          style="top:-15px;right:-15px;width:80px;height:80px;background:rgba(255,255,255,0.08);border-radius:50%;">
+        </div>
+        <p class="text-white mb-1 ct_fs_12 fw-semibold" style="opacity:.8;letter-spacing:.5px;">ANNOUNCEMENTS</p>
+        <h2 class="text-white ct_fw_700 mb-1" style="font-size:38px;line-height:1;">{{ (stats.announcements || 0) |
+          number }}</h2>
+        <small class="text-white" style="opacity:.7;font-size:12px;"><i class="fa-solid fa-bullhorn me-1"></i>Active
+          notices</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Applications Header -->
+  <div class="mt-4 mb-3 d-flex gap-2 justify-content-between align-items-center">
+    <div>
+      <h5 class="ct_fs_18 ct_fw_700 text-dark mb-0">Recent Student Applications</h5>
+    </div>
+    <div>
+      <a routerLink="/student-enrollment" class="btn btn-sm btn-outline-primary px-3 py-1.5 fw-semibold"
+        style="border-radius: 20px; font-size: 13px;">
+        View All Applications <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="text-center py-5">
+    <div class="spinner-border" role="status" style="color:#FC800A;width:40px;height:40px;"></div>
+    <p class="mt-3 ct_text_para ct_fs_14">Loading recent applications...</p>
+  </div>
+
+  <!-- Recent Applications Table -->
+  <div *ngIf="!isLoading" class="bg-white shadow-sm"
+    style="border-radius:18px;border:1px solid #F0EDE8;overflow:hidden;">
+
+    <!-- Empty State -->
+    <div *ngIf="recentApplications.length === 0" class="text-center py-5 px-4">
+      <div style="font-size:48px;opacity:.3;">📋</div>
+      <h6 class="ct_fw_600 text-dark mb-1 mt-2">No Recent Applications</h6>
+      <p class="ct_text_para ct_fs_14">No student registration applications have been submitted recently.</p>
+    </div>
+
+    <!-- Table content -->
+    <div *ngIf="recentApplications.length > 0" class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr style="background:#FAFAFA;border-bottom:2px solid #F0EDE8;">
+            <th class="ct_fs_12 fw-bold text-muted px-4 py-3" style="letter-spacing:.5px;">#</th>
+            <th class="ct_fs_12 fw-bold text-muted py-3" style="letter-spacing:.5px;">PARENT / GUARDIAN</th>
+            <th class="ct_fs_12 fw-bold text-muted py-3" style="letter-spacing:.5px;">GMAIL / CONTACT</th>
+            <th class="ct_fs_12 fw-bold text-muted py-3" style="letter-spacing:.5px;">TOTAL CHILDREN</th>
+            <th class="ct_fs_12 fw-bold text-muted py-3" style="letter-spacing:.5px;">STATUS</th>
+            <th class="ct_fs_12 fw-bold text-muted py-3 pe-4" style="letter-spacing:.5px;">SUBMITTED DATE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let app of recentApplications; let i = index"
+            style="border-bottom:1px solid #F8F5F0;transition:background .15s ease;"
+            onmouseover="this.style.background='#FFFAF7'" onmouseout="this.style.background='transparent'">
+
+            <!-- Number -->
+            <td class="px-4 py-3">
+              <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white ct_fs_13"
+                style="width:34px;height:34px;background:linear-gradient(135deg,#FC800A,#E56B00);box-shadow:0 3px 8px rgba(252,128,10,0.3);flex-shrink:0;">
+                {{ app.s_no || (i + 1) }}
+              </div>
+            </td>
+
+            <!-- Parent Name -->
+            <td class="py-3">
+              <div class="fw-bold ct_fs_14 text-dark">{{ app.parent_name || 'N/A' }}</div>
+            </td>
+
+            <!-- Email -->
+            <td class="py-3">
+              <span class="ct_fs_13" style="color:#0267EB;" *ngIf="app.email">
+                <i class="fa-solid fa-envelope me-1" style="font-size:11px;"></i>{{ app.email }}
+              </span>
+              <span class="text-muted ct_fs_13" *ngIf="!app.email">N/A</span>
+            </td>
+
+            <!-- Total Children -->
+            <td class="py-3">
+              <span class="badge bg-light text-dark border px-2.5 py-1.5 ct_fs_12 fw-semibold"
+                style="border-radius:6px;">
+                <i class="fa-solid fa-children me-1 text-primary"></i>
+                {{ app.total_child != null ? app.total_child : (app.students?.length || 0) }} Student(s)
+              </span>
+            </td>
+
+            <!-- Status Badge -->
+            <td class="py-3">
+              <span class="px-3 py-1 text-uppercase ct_fs_11 fw-bold d-inline-flex align-items-center gap-1"
+                style="border-radius:8px;"
+                [style.background]="(app.status || '').toLowerCase() === 'approved' || (app.status || '').toLowerCase() === 'active' ? '#DCFCE7' : ((app.status || '').toLowerCase() === 'pending' ? '#FEF3C7' : '#FEE2E2')"
+                [style.color]="(app.status || '').toLowerCase() === 'approved' || (app.status || '').toLowerCase() === 'active' ? '#15803D' : ((app.status || '').toLowerCase() === 'pending' ? '#B45309' : '#DC2626')">
+                <span class="rounded-circle" style="width:6px;height:6px;"
+                  [style.background]="(app.status || '').toLowerCase() === 'approved' || (app.status || '').toLowerCase() === 'active' ? '#15803D' : ((app.status || '').toLowerCase() === 'pending' ? '#B45309' : '#DC2626')"></span>
+                {{ ((app.status || '').toLowerCase() === 'active' ? 'ACTIVE' : (app.status || 'pending')) }}
+              </span>
+            </td>
+
+            <!-- Submitted Date -->
+            <td class="py-3 pe-4 text-muted ct_fs_13">
+              <i class="fa-regular fa-calendar me-1"></i>{{ app.formatted_date || 'N/A' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div *ngIf="showConfirmModal" class="ct_modal_overlay">
+    <div class="ct_modal_box">
+      <div class="ct_modal_icon_wrapper" [class.ct_modal_icon_approve]="confirmType === 'approve'"
+        [class.ct_modal_icon_reject]="confirmType === 'reject'"
+        [class.ct_modal_icon_confirm]="confirmType === 'confirm'">
+        <i class="fa-solid" [class.fa-check]="confirmType === 'approve'" [class.fa-xmark]="confirmType === 'reject'"
+          [class.fa-question]="confirmType === 'confirm'"></i>
+      </div>
+      <h3 class="ct_modal_title">{{ confirmTitle }}</h3>
+      <p class="ct_modal_message">{{ confirmMessage }}</p>
+      <div class="ct_modal_actions">
+        <button class="ct_modal_btn ct_modal_btn_cancel" (click)="closeConfirmModal()">Cancel</button>
+        <button class="ct_modal_btn" [class.ct_modal_btn_approve]="confirmType === 'approve'"
+          [class.ct_modal_btn_reject]="confirmType === 'reject'"
+          [class.ct_modal_btn_confirm]="confirmType === 'confirm'" (click)="onConfirm()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div *ngIf="showToastMessage" class="ct_toast_container">
+    <div class="ct_toast" [class.ct_toast_success]="toastType === 'success'"
+      [class.ct_toast_error]="toastType === 'error'" [class.ct_toast_info]="toastType === 'info'">
+      <span class="ct_toast_icon">
+        <i class="fa-solid" [class.fa-circle-check]="toastType === 'success'"
+          [class.fa-circle-xmark]="toastType === 'error'" [class.fa-circle-info]="toastType === 'info'"></i>
+      </span>
+      <p class="ct_toast_message">{{ toastMessage }}</p>
+    </div>
+  </div>
+</div>

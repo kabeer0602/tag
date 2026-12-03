@@ -1,0 +1,150 @@
+<div class="ct_px_28 mt-4">
+  <div class="assignments-container portal-font-main">
+
+    <!-- Header -->
+    <div class="section-header">
+      <h2 class="section-title">Assignments</h2>
+      <p class="section-subtitle">Track, complete and submit all tasks assigned by your teachers.</p>
+    </div>
+
+    <!-- Statistics widgets -->
+    <div class="stats-grid">
+      <div class="stat-card portal-card">
+        <div class="stat-icon-wrapper orange-light-bg">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2 20C1.45 20 0.979167 19.8042 0.5875 19.4125C0.195833 19.0208 0 18.55 0 18V4C0 3.45 0.195833 2.97917 0.5875 2.5875C0.979167 2.19583 1.45 2 2 2H6.2C6.41667 1.4 6.77917 0.916667 7.2875 0.55C7.79583 0.183333 8.36667 0 9 0C9.63333 0 10.2042 0.183333 10.7125 0.55C11.2208 0.916667 11.5833 1.4 11.8 2H16C16.55 2 17.0208 2.19583 17.4125 2.5875C17.8042 2.97917 18 3.45 18 4V18C18 18.55 17.8042 19.0208 17.4125 19.4125C17.0208 19.8042 16.55 20 16 20H2ZM4 16H11V14H4V16ZM4 12H14V10H4V12ZM4 8H14V6H4V8ZM9 3.25C9.21667 3.25 9.39583 3.17917 9.5375 3.0375C9.67917 2.89583 9.75 2.71667 9.75 2.5C9.75 2.28333 9.67917 2.10417 9.5375 1.9625C9.39583 1.82083 9.21667 1.75 9 1.75C8.78333 1.75 8.60417 1.82083 8.4625 1.9625C8.32083 2.10417 8.25 2.28333 8.4625 3.0375C8.60417 3.17917 8.78333 3.25 9 3.25Z"
+              fill="#FC800A" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Assignments</span>
+          <span class="stat-value" style="color: #FC800A;">{{ totalCount }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card portal-card">
+        <div class="stat-icon-wrapper blue-light-bg">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M9 19.9C6.43333 19.65 4.29167 18.575 2.575 16.675C0.858333 14.775 0 12.5333 0 9.95C0 7.36667 0.858333 5.125 2.575 3.225C4.29167 1.325 6.43333 0.25 9 0V3C7.26667 3.23333 5.83333 4.00833 4.7 5.325C3.56667 6.64167 3 8.18333 3 9.95C3 11.7167 3.56667 13.2583 4.7 14.575C5.83333 15.8917 7.26667 16.6667 9 16.9V19.9ZM11 19.9V16.9C12.5667 16.7 13.8917 16.05 14.975 14.95C16.0583 13.85 16.7167 12.5167 16.95 10.95H19.95C19.7167 13.3333 18.7625 15.3625 17.0875 17.0375C15.4125 18.7125 13.3833 19.6667 11 19.9ZM16.95 8.95C16.7167 7.38333 16.0583 6.05 14.975 4.95C13.8917 3.85 12.5667 3.2 11 3V0C13.3833 0.233333 15.4125 1.1875 17.0875 2.8625C18.7625 4.5375 19.7167 6.56667 19.95 8.95H16.95Z"
+              fill="#0066FF" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">In Progress</span>
+          <span class="stat-value" style="color: #0066FF;">{{ inProgressCount }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card portal-card">
+        <div class="stat-icon-wrapper green-light-bg">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M8.6 14.6L15.65 7.55L14.25 6.15L8.6 11.8L5.75 8.95L4.35 10.35L8.6 14.6ZM10 20C8.61667 20 7.31667 19.7375 6.1 19.2125C4.88333 18.6875 3.825 17.975 2.925 17.075C2.025 16.175 1.3125 15.1167 0.7875 13.9C0.2625 12.6833 0 11.3833 0 10C0 8.61667 0.2625 7.31667 0.7875 6.1C1.3125 4.88333 2.025 3.825 2.925 2.925C3.825 2.025 4.88333 1.3125 6.1 0.7875C7.31667 0.2625 8.61667 0 10 0C11.3833 0 12.6833 0.2625 13.9 0.7875C15.1167 1.3125 16.175 2.025 17.075 2.925C17.975 3.825 18.6875 4.88333 19.2125 6.1C19.7375 7.31667 20 8.61667 20 10C20 11.3833 19.7375 12.6833 19.2125 13.9C18.6875 15.1167 17.975 16.175 17.075 17.075C16.175 17.975 15.1167 18.6875 13.9 19.2125C12.6833 19.7375 11.3833 20 10 20Z"
+              fill="#10B981" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Completed</span>
+          <span class="stat-value" style="color: #10B981;">{{ completedCount }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card portal-card">
+        <div class="stat-icon-wrapper red-light-bg">
+          <svg width="18" height="20" viewBox="0 0 18 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2 20C1.45 20 0.979167 19.8042 0.5875 19.4125C0.195833 19.0208 0 18.55 0 18V4C0 3.45 0.195833 2.97917 0.5875 2.5875C0.979167 2.19583 1.45 2 2 2H6.2C6.41667 1.4 6.77917 0.916667 7.2875 0.55C7.79583 0.183333 8.36667 0 9 0C9.63333 0 10.2042 0.183333 10.7125 0.55C11.2208 0.916667 11.5833 1.4 11.8 2H16C16.55 2 17.0208 2.19583 17.4125 2.5875C17.8042 2.97917 18 3.45 18 4V18C18 18.55 17.8042 19.0208 17.4125 19.4125C17.0208 19.8042 16.55 20 16 20H2ZM4 16H11V14H4V16ZM4 12H14V10H4V12ZM4 8H14V6H4V8ZM9 3.25C9.21667 3.25 9.39583 3.17917 9.5375 3.0375C9.67917 2.89583 9.75 2.71667 9.75 2.5C9.75 2.28333 9.67917 2.10417 9.5375 1.9625C9.39583 1.82083 9.21667 1.75 9 1.75C8.78333 1.75 8.60417 1.82083 8.4625 1.9625C8.32083 2.10417 8.25 2.28333 8.4625 3.0375C8.60417 3.17917 8.78333 3.25 9 3.25Z"
+              fill="#FF1A1A" />
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Overdue</span>
+          <span class="stat-value" style="color: #FF1A1A;">{{ overdueCount }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="portal-tabs">
+      <button (click)="setFilter('All')" class="portal-tab-btn" [class.active]="selectedFilter === 'All'">
+        All Books
+      </button>
+      <button (click)="setFilter('Pending')" class="portal-tab-btn" [class.active]="selectedFilter === 'Pending'">
+        Pending
+      </button>
+      <button (click)="setFilter('Completed')" class="portal-tab-btn" [class.active]="selectedFilter === 'Completed'">
+        Completed
+      </button>
+      <button (click)="setFilter('Overdue')" class="portal-tab-btn" [class.active]="selectedFilter === 'Overdue'">
+        Overdue
+      </button>
+    </div>
+
+    <!-- Loading Spinner State -->
+    <div *ngIf="isLoading" class="text-center py-5 my-4">
+      <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;">
+        <span class="visually-hidden">Loading assignments...</span>
+      </div>
+      <p class="mt-3 text-muted ct_fs_16 ct_fw_500">Loading assignments...</p>
+    </div>
+
+    <!-- Error Alert Message -->
+    <div *ngIf="errorMessage && !isLoading" class="alert alert-danger mb-4" role="alert">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Assignment Cards List -->
+    <div *ngIf="!isLoading" class="assignments-list">
+      <div class="assignment-item-card portal-card mb-3" *ngFor="let assignment of filteredAssignments()">
+        <div class="assignment-main-info">
+          <img [src]="getCoverImage(assignment)" [alt]="assignment.book_title || assignment.title" class="assignment-mini-cover" />
+          <div class="assignment-meta-details">
+            <h3 class="assignment-title" (click)="viewDetails(assignment.assignment_id || assignment.id!)">{{ assignment.title }}</h3>
+            <div class="assignment-meta-row">
+              <span class="meta-tag">Assigned by {{ getTeacherName(assignment) }}</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-tag">{{ assignment.subject || '-' }}</span>
+              <span *ngIf="assignment.grade_level" class="meta-dot">•</span>
+              <span *ngIf="assignment.grade_level" class="meta-tag">{{ assignment.grade_level }}</span>
+            </div>
+            <p class="mb-0">
+              <span class="meta-tag assigned-date-label">
+                <svg width="15" height="16" viewBox="0 0 15 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M1.56667 15.6667C1.13583 15.6667 0.767014 15.5133 0.460208 15.2065C0.153403 14.8997 0 14.5308 0 14.1V3.13333C0 2.7025 0.153403 2.33368 0.460208 2.02688C0.767014 1.72007 1.13583 1.56667 1.56667 1.56667H2.35V0H3.91667V1.56667H10.1833V0H11.75V1.56667H12.5333C12.9642 1.56667 13.333 1.72007 13.6398 2.02688C13.9466 2.33368 14.1 2.7025 14.1 3.13333V14.1C14.1 14.5308 13.9466 14.8997 13.6398 15.2065C13.333 15.5133 12.9642 15.6667 12.5333 15.6667H1.56667ZM1.56667 14.1H12.5333V6.26667H1.56667V14.1ZM1.56667 4.7H12.5333V3.13333H1.56667V4.7Z"
+                    fill="#6B7280" />
+                </svg>
+                Assigned On : {{ formatDate(assignment.assignment_created_at || assignment.created_at) }}
+              </span>
+              <span class="ms-3 meta-tag text-muted">
+                Due Date : {{ formatDate(assignment.due_date || assignment.dueDate) }}
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="assignment-action-side">
+          <span class="status-badge"
+            [class.badge-pending]="getStatusDisplay(assignment) === 'In Progress'"
+            [class.badge-overdue]="getStatusDisplay(assignment) === 'Overdue'"
+            [class.badge-completed]="getStatusDisplay(assignment) === 'Completed'">
+            {{ getStatusDisplay(assignment) }}
+          </span>
+          <button (click)="viewDetails(assignment.assignment_id || assignment.id!)" class="portal-btn portal-btn-outline view-details-btn">
+            View Details
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredAssignments().length === 0" class="text-center py-5 bg-white rounded-3 my-3 shadow-sm">
+        <i class="fa-solid fa-folder-open text-muted fs-1 mb-2"></i>
+        <h5 class="ct_fs_18 ct_fw_600 ct_text_dark mb-1">No Assignments Found</h5>
+        <p class="ct_fs_14 text-muted mb-0">There are no assignments in this filter category.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

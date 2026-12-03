@@ -1,0 +1,149 @@
+<div class="ct_px_28 profile-container pb-5 pt-3">
+
+  <div class="mb-4 pt-2">
+    <h4 class="mb-1 ct_fs_20 ct_fw_600 ct_ff_inter" style="color: #000;">Assignments</h4>
+    <p class="text-muted mb-0" style="font-size: 16px;">View your assigned students and access their basic information.
+    </p>
+  </div>
+
+  <!-- Search & Grade Filter Bar -->
+  <div class="d-flex justify-content-between align-items-center mt-3 ct_flex_col_767 gap-md-5 gap-3">
+    <!-- Search Box -->
+    <div class="search-box w-100">
+      <div class="input-group position-relative">
+        <input type="text" class="form-control ct_input ps-5" placeholder="Search..." [ngModel]="searchQuery"
+          (input)="onSearchInput($event)" />
+        <i class="fas fa-search ct_show_left ct_text_para"></i>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 ct_flex_col_575 ct_w_100_575">
+      <div class="ct_w_100_575">
+        <button (click)="createAssignment()" class="ct_gradient_btn text-nowrap ct_w_100_575"
+          style="border-radius: 4px; height: 50px;">New Assign </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Alert -->
+  <div *ngIf="errorMessage" class="alert alert-danger mt-3 mb-0" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-responsive ct_custom_table mt-4">
+    <table class="table align-middle dash-table mb-0">
+      <thead>
+        <tr>
+          <th>BOOK COVER</th>
+          <th>BOOK TITLE</th>
+          <th>REQUIRED READING</th>
+          <th>SUBJECT</th>
+          <th>GRADE</th>
+          <th>DUE DATE</th>
+          <th class="text-uppercase text-muted border-0 fw-medium py-4 pe-4 dash-table-th text-center"
+            style="font-size: 12px; border-bottom: 1px solid rgba(0,0,0,0.05) !important;">ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loading State -->
+        <tr *ngIf="isLoading">
+          <td colspan="7" class="text-center py-5">
+            <div class="spinner-border text-warning" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 text-muted mb-0">Loading assignments...</p>
+          </td>
+        </tr>
+
+        <!-- Empty State -->
+        <tr *ngIf="!isLoading && assignments.length === 0">
+          <td colspan="7" class="text-center py-5 text-muted">
+            <i class="fa-solid fa-folder-open fa-2x mb-3 text-secondary"></i>
+            <p class="mb-0 ct_fs_16 ct_fw_500">No Assignments Found</p>
+          </td>
+        </tr>
+
+        <!-- Data Rows -->
+        <tr *ngFor="let item of assignments; let i = index">
+          <td>
+            <a href="#" data-bs-toggle="modal" data-bs-target="#profileModal" (click)="openImg(item)">
+              <img [src]="getCoverImage(item)" alt="Book"
+                style="width: 48px; height: 64px; border-radius: 6px; object-fit: cover;" />
+            </a>
+          </td>
+          <td>
+            <span class="ct_text_dark">
+              {{ item.book_title || item.bookTitle || item.title || '-' }}
+            </span>
+          </td>
+          <td>
+            {{ item.required_reading || item.requiredReading || item.description || '-' }}
+          </td>
+          <td>
+            {{ item.subject || '-' }}
+          </td>
+          <td>
+            {{ item.grade_level || item.grade || item.target_grade || '-' }}
+          </td>
+          <td>
+            {{ formatDueDate(item.due_date || item.dueDate) }}
+          </td>
+          <td class="text-center">
+            <button class="btn text-nowrap view-det-btn" (click)="viewDetails(item.id || item._id)">
+              View Details
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination Footer -->
+  <hr class="mt-4" style="border-top: 1px solid #E0C0AF4D;">
+  <div class="d-flex justify-content-between align-items-center text-muted"
+    style="font-size: 14px; margin-bottom: 24px;">
+    <span class="ct_text_dark">Showing {{ startIndex }}-{{ endIndex }} of {{ totalRecords }} assignments</span>
+    <div class="d-flex gap-2">
+      <!-- Previous Page -->
+      <button
+        class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        style="width: 32px; height: 32px;" [disabled]="currentPage === 1 || isLoading"
+        (click)="onPageChange(currentPage - 1)">
+        <i class="fa-solid fa-angle-left"></i>
+      </button>
+
+      <!-- Page Numbers -->
+      <button *ngFor="let p of pageNumbers" class="btn btn-sm d-flex align-items-center justify-content-center border-0"
+        [ngClass]="p === currentPage ? 'text-white' : 'bg-white shadow-sm text-muted'"
+        [style.background-color]="p === currentPage ? '#9C5100' : ''" style="width: 32px; height: 32px;"
+        (click)="onPageChange(p)">
+        {{ p }}
+      </button>
+
+      <!-- Next Page -->
+      <button
+        class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        style="width: 32px; height: 32px;" [disabled]="currentPage === totalPages || totalRecords === 0 || isLoading"
+        (click)="onPageChange(currentPage + 1)">
+        <i class="fa-solid fa-angle-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal for Image Preview -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h1 class="modal-title ct_fs_20 ct_fw_600 ct_ff_inter" id="staticBackdropLabel">Image Preview</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0 mx-3 mb-3" style="background-color: #f5f5f5; border-radius: 4px;">
+          <img [src]="modalImgUrl" class="w-100 object-fit-contain" style="height: 400px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

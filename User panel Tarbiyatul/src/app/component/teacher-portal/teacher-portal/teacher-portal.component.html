@@ -1,0 +1,297 @@
+<div class="portal-container portal-messatge-container">
+
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-backdrop-overlay d-lg-none" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="portal-sidebar" [class.active]="isSidebarOpen">
+        <!-- Brand Logo Section -->
+        <div class="sidebar-brand">
+            <img src="assets/img/logo.png" alt="TIAG Logo" class="brand-logo-img" />
+            <div class="brand-text">
+                <span class="brand-title">TIAG</span>
+                <!-- <span class="brand-sub">Islamic Education</span> -->
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="sidebar-menu-wrapper">
+            <span class="menu-section-title">TEACHER PORTAL</span>
+            <nav class="sidebar-nav">
+                <ul (click)="isSidebarOpen = false">
+                    <li>
+                        <a routerLink="/teacher/dashboard" routerLinkActive="active" class="nav-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 15V12.5" stroke="#595959" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M8.39172 2.35053L2.61672 6.97553C1.96672 7.49219 1.55006 8.58386 1.69172 9.40053L2.80006 16.0339C3.00006 17.2172 4.13339 18.1755 5.33339 18.1755H14.6667C15.8584 18.1755 17.0001 17.2089 17.2001 16.0339L18.3084 9.40053C18.4417 8.58386 18.0251 7.49219 17.3834 6.97553L11.6084 2.35886C10.7167 1.64219 9.27506 1.64219 8.39172 2.35053Z"
+                                    stroke="#595959" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/teacher/students" routerLinkActive="active" class="nav-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M11.6665 2.91406C14.809 2.91406 16.3807 2.91406 17.3565 3.95156C18.3323 4.98906 18.3332 6.65823 18.3332 9.9974C18.3332 13.3366 18.3332 15.0057 17.3565 16.0432C16.3798 17.0807 14.809 17.0807 11.6665 17.0807H8.33317C5.19067 17.0807 3.619 17.0807 2.64317 16.0432C1.66734 15.0057 1.6665 13.3366 1.6665 9.9974C1.6665 6.65823 1.6665 4.98906 2.64317 3.95156C3.61984 2.91406 5.19067 2.91406 8.33317 2.91406H11.6665Z"
+                                    stroke="#595959" stroke-width="1.25" stroke-linejoin="round" />
+                                <path
+                                    d="M4.1665 12.9115C5.50734 11.1306 8.62817 11.0331 9.99984 12.9115M12.4998 7.91146H15.8332M12.4998 11.2448H14.1665M8.54067 8.53646C8.54067 8.92323 8.38703 9.29417 8.11353 9.56766C7.84004 9.84115 7.46911 9.99479 7.08234 9.99479C6.69556 9.99479 6.32463 9.84115 6.05114 9.56766C5.77765 9.29417 5.624 8.92323 5.624 8.53646C5.624 8.14968 5.77765 7.77875 6.05114 7.50526C6.32463 7.23177 6.69556 7.07812 7.08234 7.07812C7.46911 7.07812 7.84004 7.23177 8.11353 7.50526C8.38703 7.77875 8.54067 8.14968 8.54067 8.53646Z"
+                                    stroke="#595959" stroke-width="1.25" stroke-linecap="round" />
+                            </svg>
+
+                            <span>Students</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/teacher/assignments" routerLinkActive="active" class="nav-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M5.83333 11.6654H14.1667M5.83333 9.16536H14.1667M5.83333 14.1654H10.8333M13.3333 2.4987V4.33203C13.3333 4.50884 13.2631 4.67841 13.1381 4.80344C13.013 4.92846 12.8435 4.9987 12.6667 4.9987H7.33333C7.15652 4.9987 6.98695 4.92846 6.86193 4.80344C6.7369 4.67841 6.66667 4.50884 6.66667 4.33203V2.4987M8.33333 2.4987C8.33333 2.05667 8.50893 1.63275 8.82149 1.32019C9.13405 1.00763 9.55797 0.832031 10 0.832031C10.442 0.832031 10.866 1.00763 11.1785 1.32019C11.4911 1.63275 11.6667 2.05667 11.6667 2.4987M4.5 2.4987H15.5C16.0304 2.4987 16.5391 2.70941 16.9142 3.08448C17.2893 3.45956 17.5 3.96827 17.5 4.4987V17.1654C17.5 17.6958 17.2893 18.2045 16.9142 18.5796C16.5391 18.9547 16.0304 19.1654 15.5 19.1654H4.5C4.23736 19.1654 3.97728 19.1136 3.73463 19.0131C3.49198 18.9126 3.2715 18.7653 3.08579 18.5796C2.71071 18.2045 2.5 17.6958 2.5 17.1654V4.4987C2.5 4.23605 2.55173 3.97598 2.65224 3.73333C2.75275 3.49068 2.90007 3.2702 3.08579 3.08448C3.46086 2.70941 3.96957 2.4987 4.5 2.4987Z"
+                                    stroke="#595959" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+
+                            <span>Assignments</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/teacher/message-teacher" routerLinkActive="active" class="nav-item">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M2.5 4.375V14.375C2.5 14.7065 2.6317 15.0245 2.86612 15.2589C3.10054 15.4933 3.41848 15.625 3.75 15.625H16.25C16.5815 15.625 16.8995 15.4933 17.1339 15.2589C17.3683 15.0245 17.5 14.7065 17.5 14.375V4.375H2.5ZM2.5 3.125H17.5C17.8315 3.125 18.1495 3.2567 18.3839 3.49112C18.6183 3.72554 18.75 4.04348 18.75 4.375V14.375C18.75 15.038 18.4866 15.6739 18.0178 16.1428C17.5489 16.6116 16.913 16.875 16.25 16.875H3.75C3.08696 16.875 2.45107 16.6116 1.98223 16.1428C1.51339 15.6739 1.25 15.038 1.25 14.375V4.375C1.25 4.04348 1.3817 3.72554 1.61612 3.49112C1.85054 3.2567 2.16848 3.125 2.5 3.125Z"
+                                    fill="#595959" />
+                                <path
+                                    d="M17.6562 4.375L12.8223 9.90039C12.4703 10.3027 12.0364 10.6251 11.5496 10.846C11.0629 11.0668 10.5345 11.1811 10 11.1811C9.46547 11.1811 8.93712 11.0668 8.45037 10.846C7.96361 10.6251 7.52971 10.3027 7.17773 9.90039L2.34375 4.375H17.6562ZM4.00391 4.375L8.11719 9.07617C8.35184 9.34447 8.64115 9.5595 8.96571 9.70682C9.29027 9.85414 9.64259 9.93036 9.99902 9.93036C10.3555 9.93036 10.7078 9.85414 11.0323 9.70682C11.3569 9.5595 11.6462 9.34447 11.8809 9.07617L15.9961 4.375H4.00391Z"
+                                    fill="#595959" />
+                            </svg>
+
+                            <span>Messages</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/teacher/calendar" routerLinkActive="active" class="nav-item">
+                            <i class="fa-regular fa-calendar-days nav-icon"></i>
+                            <span>School Calendar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a routerLink="/teacher/support" routerLinkActive="active" class="nav-item">
+                            <i class="fa-solid fa-headset nav-icon"></i>
+                            <span>Help & Support</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <a href="javascript:void(0)" (click)="triggerLogoutPrompt($event)" class="logout-btn">
+                <i class="fa-solid fa-arrow-right-from-bracket logout-icon"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- MIDDLE MAIN CONTENT -->
+    <main class="portal-main">
+        <!-- Common Portal Header -->
+        <header class="portal-header">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fa-solid fa-bars d-lg-none d-block fs-5" (click)="toggleSidebar()"
+                    style="cursor: pointer;"></i>
+                <div class="header-greeting d-sm-block d-none">
+                    <h1 class="greeting-title">Assalamualaikum, {{ (profile$ | async)?.data?.user?.firstName ||
+                        'Teacher' }} 👋</h1>
+                    <p class="greeting-subtitle">Here's your class overview for this week.</p>
+                </div>
+            </div>
+            <div class="header-actions d-flex align-items-center gap-4">
+
+                <!-- Notifications Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-dark p-0 position-relative border-0 bg-transparent "
+                        data-bs-toggle="dropdown" aria-expanded="false">
+
+                        <a href="#" class="notification-dropdown">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M19.25 5.95704C19.25 7.7262 17.8108 9.16537 16.0417 9.16537C14.2725 9.16537 12.8333 7.7262 12.8333 5.95704C12.8333 4.18787 14.2725 2.7487 16.0417 2.7487C17.8108 2.7487 19.25 4.18787 19.25 5.95704ZM17.4167 10.8062C16.9583 10.9254 16.5 10.9987 16.0417 10.9987C14.7053 10.9963 13.4243 10.4643 12.4793 9.51936C11.5344 8.57439 11.0024 7.29343 11 5.95704C11 4.60954 11.5317 3.39037 12.375 2.48287C12.2086 2.27895 11.9989 2.11471 11.761 2.00212C11.5232 1.88953 11.2632 1.83142 11 1.83204C9.99167 1.83204 9.16667 2.65704 9.16667 3.66537V3.9312C6.44417 4.73787 4.58333 7.24037 4.58333 10.082V15.582L2.75 17.4154V18.332H19.25V17.4154L17.4167 15.582V10.8062ZM11 21.082C12.0175 21.082 12.8333 20.2662 12.8333 19.2487H9.16667C9.16667 19.7349 9.35982 20.2013 9.70364 20.5451C10.0475 20.8889 10.5138 21.082 11 21.082Z"
+                                    fill="#343434" />
+                            </svg>
+                        </a>
+
+
+
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end shadow border-0 p-0"
+                        style="width: 350px; border-radius: 12px; margin-top: 15px;">
+                        <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                            <h6 class="mb-0 ct_fw_500 ct_fs_18 ct_ff_inter">Notifications(4)</h6>
+                            <a href="javascript:void(0)" class="text-decoration-none"
+                                style="color: #F68B1F; font-size: 13px; font-weight: 500;">Mark as read</a>
+                        </div>
+                        <div class="notification-list p-0 ct_custom_scroll"
+                            style="max-height: 350px; overflow-y: auto;">
+                            <!-- Notification Item -->
+                            <div class="d-flex gap-3 p-3 border-bottom position-relative" style="cursor: pointer;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 ct_ff_inter ct_fs_16 ct_fw_500 ct_text_dark">Tuition Payment Due
+                                    </h6>
+                                    <p class="mb-0 text-muted ct_fs_14">Your monthly tuition payment is now due.</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center gap-3">
+                                    <span class="text-muted" style="font-size: 12px;">3m</span>
+                                    <span class="d-inline-block rounded-circle"
+                                        style="width: 6px; height: 6px; background-color: #8B5CF6;"></span>
+                                </div>
+                            </div>
+                            <!-- Notification Item -->
+                            <div class="d-flex gap-3 p-3 border-bottom position-relative" style="cursor: pointer;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 ct_ff_inter ct_fs_16 ct_fw_500 ct_text_dark">Tuition Payment
+                                        Received</h6>
+                                    <p class="mb-0 text-muted ct_fs_14">Your tuition payment has been successfully
+                                        processed.</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center gap-3">
+                                    <span class="text-muted" style="font-size: 12px;">3m</span>
+                                    <span class="d-inline-block rounded-circle"
+                                        style="width: 6px; height: 6px; background-color: #8B5CF6;"></span>
+                                </div>
+                            </div>
+                            <!-- Notification Item -->
+                            <div class="d-flex gap-3 p-3 border-bottom position-relative" style="cursor: pointer;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 ct_ff_inter ct_fs_16 ct_fw_500 ct_text_dark">Parent Meeting Reminder
+                                    </h6>
+                                    <p class="mb-0 text-muted ct_fs_14">Parent-Teacher Meeting is scheduled for this
+                                        week.</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center gap-3">
+                                    <span class="text-muted" style="font-size: 12px;">3m</span>
+                                </div>
+                            </div>
+                            <!-- Notification Item -->
+                            <div class="d-flex gap-3 p-3 position-relative" style="cursor: pointer;">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1 ct_ff_inter ct_fs_16 ct_fw_500 ct_text_dark">Parent Handbook
+                                        Available</h6>
+                                    <p class="mb-0 text-muted ct_fs_14">Your Parent Handbook is now available for
+                                        download</p>
+                                </div>
+                                <div class="d-flex flex-column align-items-center gap-3">
+                                    <span class="text-muted" style="font-size: 12px;">3m</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Dropdown/Button -->
+                <div class="ct_right_dropdown dropdown notification-dropdown">
+                    <button id="dropdownMenuButton" id="dropdownMenuButton1" data-bs-toggle="dropdown"
+                        aria-expanded="false" class="p-0">
+                        <div class="d-flex align-items-center gap-2">
+                            <img [src]="getAvatarUrl((profile$ | async)?.data?.user?.profileImage || (profile$ | async)?.data?.user?.avatar)"
+                                alt="Profile" class="rounded-circle object-fit-cover"
+                                style="width: 25px; height: 25px;">
+                            <div class="align-items-end d-flex flex-column ">
+                                <small class="ct_fs_15 ct_fw_500 d-none d-sm-block">
+                                    {{ (profile$ | async)?.data?.user?.firstName + ' ' + ((profile$ |
+                                    async)?.data?.user?.lastName || '') || 'Teacher' }}
+                                </small>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-angle-down ct_text_para"></i>
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                        <li>
+                            <a class="dropdown-item" routerLink="/teacher/edit-profile">
+                                <svg class="me-1" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M3.99998 4.66671C3.99998 3.78265 4.35117 2.93481 4.97629 2.30968C5.60141 1.68456 6.44926 1.33337 7.33331 1.33337C8.21737 1.33337 9.06521 1.68456 9.69034 2.30968C10.3155 2.93481 10.6666 3.78265 10.6666 4.66671C10.6666 5.55076 10.3155 6.39861 9.69034 7.02373C9.06521 7.64885 8.21737 8.00004 7.33331 8.00004C6.44926 8.00004 5.60141 7.64885 4.97629 7.02373C4.35117 6.39861 3.99998 5.55076 3.99998 4.66671ZM7.33331 2.66671C7.07067 2.66671 6.8106 2.71844 6.56795 2.81895C6.32529 2.91946 6.10482 3.06678 5.9191 3.25249C5.73338 3.43821 5.58606 3.65869 5.48555 3.90134C5.38504 4.14399 5.33331 4.40406 5.33331 4.66671C5.33331 4.92935 5.38504 5.18942 5.48555 5.43207C5.58606 5.67473 5.73338 5.8952 5.9191 6.08092C6.10482 6.26664 6.32529 6.41396 6.56795 6.51447C6.8106 6.61498 7.07067 6.66671 7.33331 6.66671C7.86375 6.66671 8.37245 6.45599 8.74753 6.08092C9.1226 5.70585 9.33331 5.19714 9.33331 4.66671C9.33331 4.13627 9.1226 3.62757 8.74753 3.25249C8.37245 2.87742 7.86375 2.66671 7.33331 2.66671ZM2.94198 11.734C2.72665 12.0074 2.66665 12.214 2.66665 12.3334C2.66665 12.412 2.68998 12.488 2.80331 12.5894C2.93465 12.7067 3.16998 12.836 3.54331 12.9514C4.28998 13.182 5.38065 13.2987 6.68065 13.3267C6.76819 13.3285 6.85452 13.3476 6.9347 13.3828C7.01488 13.418 7.08735 13.4687 7.14795 13.5319C7.20856 13.5951 7.25612 13.6696 7.28792 13.7512C7.31973 13.8328 7.33515 13.9198 7.33331 14.0074C7.33147 14.0949 7.31241 14.1812 7.27721 14.2614C7.24201 14.3416 7.19136 14.4141 7.12815 14.4747C7.06495 14.5353 6.99042 14.5828 6.90883 14.6146C6.82725 14.6465 6.74019 14.6619 6.65265 14.66C5.32131 14.6314 4.07931 14.5127 3.14998 14.2254C2.68598 14.0814 2.24731 13.8807 1.91531 13.584C1.56465 13.2707 1.33331 12.8494 1.33331 12.3334C1.33331 11.8087 1.57198 11.318 1.89598 10.9074C2.22531 10.4907 2.68065 10.1074 3.21465 9.78071C4.28331 9.13004 5.73665 8.66671 7.33331 8.66671C7.63154 8.66671 7.92398 8.68226 8.21065 8.71337C8.38649 8.73203 8.54771 8.81977 8.65886 8.95729C8.77 9.09482 8.82197 9.27087 8.80331 9.44671C8.78466 9.62255 8.69692 9.78377 8.55939 9.89492C8.42186 10.0061 8.24582 10.058 8.06998 10.0394C7.82954 10.0132 7.58398 10 7.33331 10C5.98465 10 4.77131 10.3934 3.90931 10.9194C3.47798 11.182 3.15198 11.4674 2.94198 11.734ZM14.142 9.35604C13.9872 9.20123 13.8035 9.07842 13.6012 8.99464C13.399 8.91085 13.1822 8.86773 12.9633 8.86773C12.7444 8.86773 12.5276 8.91085 12.3254 8.99464C12.1232 9.07842 11.9394 9.20123 11.7846 9.35604L9.50598 11.634C9.35299 11.7871 9.2538 11.9858 9.22331 12.2L9.00331 13.7387C8.98845 13.8413 8.99774 13.946 9.03044 14.0445C9.06314 14.1429 9.11836 14.2323 9.19169 14.3057C9.26503 14.379 9.35446 14.4342 9.45289 14.4669C9.55131 14.4996 9.656 14.5089 9.75865 14.494L11.2973 14.274C11.5116 14.2436 11.7102 14.1444 11.8633 13.9914L14.1413 11.7127C14.4538 11.4002 14.6293 10.9763 14.6293 10.5344C14.6293 10.0924 14.4544 9.66859 14.142 9.35604ZM12.7273 10.2987C12.7902 10.238 12.8744 10.2044 12.9618 10.2051C13.0492 10.2059 13.1328 10.241 13.1946 10.3028C13.2564 10.3646 13.2914 10.4482 13.2922 10.5356C13.293 10.623 13.2594 10.7072 13.1986 10.77L10.9986 12.97L10.4486 13.0487L10.5273 12.4987L12.7273 10.2987Z"
+                                        fill="#919EAB" />
+                                </svg>
+
+                                Edit Profile</a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" routerLink="/teacher/change-password">
+                                <svg class="me-1" width="16" height="16" viewBox="0 0 16 16" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M8.50001 6.66663C8.50001 6.53402 8.44733 6.40684 8.35357 6.31307C8.2598 6.2193 8.13262 6.16663 8.00001 6.16663C7.86741 6.16663 7.74023 6.2193 7.64646 6.31307C7.55269 6.40684 7.50001 6.53402 7.50001 6.66663V7.13396L7.09535 6.90063C6.98094 6.8397 6.84736 6.82559 6.72275 6.86125C6.59814 6.89692 6.49225 6.97958 6.42741 7.0918C6.36256 7.20403 6.34383 7.33705 6.37516 7.46281C6.40649 7.58858 6.48543 7.69727 6.59535 7.76596L7.00001 7.99929L6.59535 8.23329C6.48042 8.2996 6.39654 8.40884 6.36216 8.53699C6.32778 8.66514 6.34571 8.8017 6.41201 8.91663C6.47832 9.03155 6.58756 9.11543 6.71571 9.14982C6.84386 9.1842 6.98042 9.16626 7.09535 9.09996L7.50001 8.86596V9.33329C7.50001 9.4659 7.55269 9.59308 7.64646 9.68685C7.74023 9.78061 7.86741 9.83329 8.00001 9.83329C8.13262 9.83329 8.2598 9.78061 8.35357 9.68685C8.44733 9.59308 8.50001 9.4659 8.50001 9.33329V8.86663L8.90468 9.09996C9.01961 9.16626 9.15617 9.1842 9.28432 9.14982C9.41247 9.11543 9.52171 9.03155 9.58801 8.91663C9.65432 8.8017 9.67225 8.66514 9.63787 8.53699C9.60349 8.40884 9.51961 8.2996 9.40468 8.23329L9.00001 7.99996L9.40468 7.76663C9.51961 7.70032 9.60349 7.59108 9.63787 7.46293C9.67225 7.33478 9.65432 7.19822 9.58801 7.08329C9.52171 6.96837 9.41247 6.88448 9.28432 6.8501C9.15617 6.81572 9.01961 6.83366 8.90468 6.89996L8.50001 7.13329V6.66663ZM4.48868 6.16663C4.62129 6.16663 4.74847 6.2193 4.84223 6.31307C4.936 6.40684 4.98868 6.53402 4.98868 6.66663V7.13329L5.39268 6.89996C5.50761 6.83366 5.64417 6.81572 5.77232 6.8501C5.90047 6.88448 6.00971 6.96837 6.07601 7.08329C6.14232 7.19822 6.16025 7.33478 6.12587 7.46293C6.09149 7.59108 6.00761 7.70032 5.89268 7.76663L5.48801 7.99996L5.89268 8.23329C5.94959 8.26612 5.99947 8.30984 6.03948 8.36195C6.07949 8.41406 6.10885 8.47354 6.12587 8.53699C6.14289 8.60044 6.14725 8.66663 6.1387 8.73177C6.13014 8.7969 6.10884 8.85972 6.07601 8.91663C6.04318 8.97353 5.99947 9.02341 5.94736 9.06343C5.89525 9.10344 5.83577 9.13279 5.77232 9.14982C5.70886 9.16684 5.64268 9.1712 5.57754 9.16264C5.5124 9.15409 5.44959 9.13279 5.39268 9.09996L4.98868 8.86663V9.33329C4.98868 9.4659 4.936 9.59308 4.84223 9.68685C4.74847 9.78061 4.62129 9.83329 4.48868 9.83329C4.35607 9.83329 4.22889 9.78061 4.13513 9.68685C4.04136 9.59308 3.98868 9.4659 3.98868 9.33329V8.86596L3.58335 9.09929C3.46894 9.16021 3.33536 9.17433 3.21075 9.13866C3.08614 9.103 2.98025 9.02034 2.91541 8.90812C2.85056 8.79589 2.83183 8.66287 2.86316 8.53711C2.89449 8.41134 2.97343 8.30265 3.08335 8.23396L3.48801 7.99996L3.08335 7.76663C3.02644 7.7338 2.97656 7.69008 2.93655 7.63797C2.89654 7.58586 2.86718 7.52638 2.85016 7.46293C2.83313 7.39948 2.82877 7.33329 2.83733 7.26815C2.84588 7.20301 2.86718 7.1402 2.90001 7.08329C2.93284 7.02639 2.97656 6.9765 3.02867 6.93649C3.08078 6.89648 3.14026 6.86713 3.20371 6.8501C3.26716 6.83308 3.33335 6.82872 3.39849 6.83727C3.46363 6.84583 3.52644 6.86713 3.58335 6.89996L3.98868 7.13396V6.66663C3.98868 6.53402 4.04136 6.40684 4.13513 6.31307C4.22889 6.2193 4.35607 6.16663 4.48868 6.16663ZM12.012 6.66663C12.012 6.53402 11.9593 6.40684 11.8656 6.31307C11.7718 6.2193 11.6446 6.16663 11.512 6.16663C11.3794 6.16663 11.2522 6.2193 11.1585 6.31307C11.0647 6.40684 11.012 6.53402 11.012 6.66663V7.13396L10.6073 6.90063C10.4929 6.8397 10.3594 6.82559 10.2347 6.86125C10.1101 6.89692 10.0043 6.97958 9.93941 7.0918C9.87456 7.20403 9.85583 7.33705 9.88716 7.46281C9.91849 7.58858 9.99743 7.69727 10.1073 7.76596L10.512 7.99929L10.1067 8.23329C9.99175 8.2996 9.90787 8.40884 9.87349 8.53699C9.83911 8.66514 9.85704 8.8017 9.92335 8.91663C9.98965 9.03155 10.0989 9.11543 10.227 9.14982C10.3552 9.1842 10.4918 9.16626 10.6067 9.09996L11.012 8.86596V9.33329C11.012 9.4659 11.0647 9.59308 11.1585 9.68685C11.2522 9.78061 11.3794 9.83329 11.512 9.83329C11.6446 9.83329 11.7718 9.78061 11.8656 9.68685C11.9593 9.59308 12.012 9.4659 12.012 9.33329V8.86663L12.4167 9.09996C12.5316 9.16626 12.6682 9.1842 12.7963 9.14982C12.9245 9.11543 13.0337 9.03155 13.1 8.91663C13.1663 8.8017 13.1843 8.66514 13.1499 8.53699C13.1155 8.40884 13.0316 8.2996 12.9167 8.23329L12.512 7.99996L12.9167 7.76663C13.0316 7.70032 13.1155 7.59108 13.1499 7.46293C13.1843 7.33478 13.1663 7.19822 13.1 7.08329C13.0337 6.96837 12.9245 6.88448 12.7963 6.8501C12.6682 6.81572 12.5316 6.83366 12.4167 6.89996L12.012 7.13329V6.66663Z"
+                                        fill="#919EAB" />
+                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                        d="M6.62931 2.16663C5.40398 2.16663 4.43331 2.16663 3.67398 2.26863C2.89265 2.37396 2.25998 2.59529 1.76065 3.09396C1.26198 3.59329 1.04065 4.22596 0.935313 5.00729C0.833313 5.76729 0.833313 6.73729 0.833313 7.96263V8.03729C0.833313 9.26263 0.833313 10.2333 0.935313 10.9926C1.04065 11.774 1.26198 12.4066 1.76065 12.906C2.25998 13.4046 2.89265 13.626 3.67398 13.7313C4.43398 13.8333 5.40398 13.8333 6.62931 13.8333H9.37065C10.596 13.8333 11.5666 13.8333 12.326 13.7313C13.1073 13.626 13.74 13.4046 14.2393 12.906C14.738 12.4066 14.9593 11.774 15.0646 10.9926C15.1666 10.2326 15.1666 9.26263 15.1666 8.03729V7.96263C15.1666 6.73729 15.1666 5.76663 15.0646 5.00729C14.9593 4.22596 14.738 3.59329 14.2393 3.09396C13.74 2.59529 13.1073 2.37396 12.326 2.26863C11.566 2.16663 10.596 2.16663 9.37065 2.16663H6.62931ZM2.46798 3.80129C2.74998 3.51929 3.13665 3.34996 3.80731 3.25996C4.49265 3.16796 5.39531 3.16663 6.66665 3.16663H9.33331C10.6046 3.16663 11.508 3.16796 12.1933 3.25996C12.8633 3.34996 13.25 3.51929 13.532 3.80129C13.814 4.08329 13.9833 4.46996 14.0733 5.14063C14.1653 5.82596 14.1666 6.72863 14.1666 7.99996C14.1666 9.27129 14.1653 10.1746 14.0733 10.86C13.9833 11.53 13.814 11.9166 13.532 12.1986C13.25 12.4806 12.8633 12.65 12.1926 12.74C11.508 12.832 10.6046 12.8333 9.33331 12.8333H6.66665C5.39531 12.8333 4.49265 12.832 3.80665 12.74C3.13665 12.65 2.74998 12.4806 2.46798 12.1986C2.18598 11.9166 2.01665 11.53 1.92665 10.8593C1.83465 10.174 1.83331 9.27129 1.83331 7.99996C1.83331 6.72863 1.83465 5.82596 1.92665 5.13996C2.01665 4.46996 2.18598 4.08329 2.46798 3.80129Z"
+                                        fill="#919EAB" />
+                                </svg>
+
+                                Change Password</a>
+                        </li>
+
+                    </ul>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+                <!-- <button class="btn btn-link text-decoration-none text-dark d-flex align-items-center gap-2  border-0 bg-transparent notification-dropdown" (click)="toggleProfileSidebar()">
+                    <img src="assets/img/boy.jpg" alt="Profile" class="rounded-circle object-fit-cover" style="width: 25px; height: 25px;">
+                    <span class="fw-medium d-none d-sm-block" style="font-size: 14px; color: #1A1F45;">Ustadh Hamza</span>
+                    <i class="fa-solid fa-angle-down text-muted d-none d-sm-block" style="font-size: 12px;"></i>
+                </button> -->
+
+            </div>
+        </header>
+
+        <!-- Nested Router Outlet for Dashboard & Sub-pages -->
+        <div class="portal-content-body">
+            <router-outlet (activate)="onSubComponentActivated($event)"></router-outlet>
+        </div>
+    </main>
+
+
+
+
+
+    <!-- ================= LOGOUT CONFIRMATION MODAL OVERLAY ================= -->
+    <div class="modal-backdrop-overlay" *ngIf="showLogoutModal" (click)="cancelLogout()">
+        <div class="logout-modal-card" (click)="$event.stopPropagation()">
+            <!-- Close circular icon -->
+            <button class="close-modal-circle" (click)="cancelLogout()" aria-label="Close dialog">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="logout-modal-title">You are about to LogOut</h3>
+            <p class="logout-modal-subtitle">Are you sure you want to logout ?</p>
+
+            <div class="logout-modal-actions">
+                <button (click)="cancelLogout()" class="portal-btn portal-btn-primary modal-btn-mistake">
+                    No, This was a Mistake
+                </button>
+                <button (click)="confirmLogout()" class="portal-btn portal-btn-danger-light modal-btn-logout">
+                    Yes, Log Me Out
+                </button>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,175 @@
+<div class="ct_px_28 profile-container pb-5 pt-3">
+  
+  <div class="d-flex align-items-center mb-4 pt-2">
+    <button class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 ct_fw_400 ct_fs_16" style="color: #FC800A;" (click)="goBack()">
+      <i class="fa-solid fa-angle-left"></i> Student Assignment Records
+    </button>
+  </div>
+
+  <!-- Assignment Summary Banner (if available) -->
+  <div *ngIf="assignmentInfo" class="dashboard-card p-3 p-md-4 mb-4 bg-white" style="border-radius: 12px; border: 1px solid #F3F4F6; box-shadow: 0px 2px 8px rgba(0,0,0,0.04);">
+    <div class="d-flex align-items-center gap-3">
+      <img [src]="getBookCoverUrl(assignmentInfo)" #subBookCover (error)="subBookCover.src='assets/img/book_1.png'" alt="Book Cover" class="rounded shadow-sm" style="width: 50px; height: 68px; object-fit: cover;">
+      <div class="flex-grow-1">
+        <h5 class="mb-1 ct_fs_18 ct_fw_600 ct_text_dark ct_ff_inter">{{ assignmentInfo.title }}</h5>
+        <div class="d-flex align-items-center gap-3 flex-wrap text-muted small">
+          <span *ngIf="assignmentInfo.book_title"><i class="fa-solid fa-book-open me-1 text-warning"></i> {{ assignmentInfo.book_title }}</span>
+          <span *ngIf="assignmentInfo.grade_level" class="badge bg-light text-dark border">{{ assignmentInfo.grade_level }}</span>
+          <span *ngIf="assignmentInfo.total_points"><i class="fa-solid fa-star me-1 text-warning"></i> Total Points: {{ assignmentInfo.total_points }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error alert -->
+  <div *ngIf="errorMessage" class="alert alert-danger mb-4" role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mt-3 ct_flex_col_575 gap-sm-5 gap-3">
+    <!-- Search -->
+    <div class="search-box w-100">
+      <div class="input-group position-relative">
+        <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()" class="form-control ct_input ps-5" placeholder="Search by student name, roll no...">
+        <i class="fas fa-search ct_show_left" style="color: #6b6b6b;"></i>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="dropdown ct_w_100_575">
+      <button class="btn filter-dropdown dropdown-toggle ct_w_100_575 d-flex align-items-center justify-content-between" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <span class="d-flex align-items-center">
+          <svg class="me-2" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12.5833 0.5H0.5L4.30145 5.25183C4.53787 5.54733 4.66667 5.9145 4.66667 6.293V11.75C4.66667 12.2102 5.03975 12.5833 5.5 12.5833H7.58333C8.04358 12.5833 8.41667 12.2102 8.41667 11.75V6.293C8.41667 5.9145 8.5455 5.54733 8.78192 5.25183L12.5833 0.5Z" stroke="#919EAB" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          {{ selectedStatus }}
+        </span>
+        <svg class="ms-2" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 9L12 15L6 9" stroke="#919EAB" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+      <ul class="dropdown-menu">
+        <li *ngFor="let status of statusOptions">
+          <a class="dropdown-item cursor-pointer" [class.active]="selectedStatus === status" (click)="selectStatus(status)">{{ status }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-responsive ct_custom_table mt-4">
+    <table class="table align-middle dash-table mb-0">
+      <thead>
+        <tr>
+          <th>S.NO</th>
+          <th>ROLL NO.</th>
+          <th>PROFILE</th>
+          <th>STUDENT NAME</th>
+          <th>STATUS</th>
+          <th>SCORE</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loading -->
+        <tr *ngIf="isLoading">
+          <td colspan="7" class="text-center py-5">
+            <div class="spinner-border text-warning" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 text-muted mb-0">Loading submissions...</p>
+          </td>
+        </tr>
+
+        <!-- Empty -->
+        <tr *ngIf="!isLoading && filteredSubmissions.length === 0">
+          <td colspan="7" class="text-center py-5 text-muted">
+            <i class="fa-regular fa-file-lines fs-2 mb-2 d-block"></i>
+            No submissions found matching your filter.
+          </td>
+        </tr>
+
+        <!-- Records -->
+        <tr *ngFor="let item of paginatedSubmissions; let i = index">
+          <td>
+            <span class="ct_text_dark">{{ startIndex + i }}</span>
+          </td>
+          <td>
+            <span class="ct_text_dark">{{ item.roll_no || item.rollNumber || '-' }}</span>
+          </td>
+          <td>
+            <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#profileModal" (click)="openImg(item)">
+              <img #subImg [src]="getAvatarUrl(item.student_profile_image || item.avatar)" (error)="subImg.src='assets/img/boy.jpg'" alt="Avatar" class="rounded-circle" style="width: 44px; height: 44px; object-fit: cover;" />
+            </a>
+          </td>
+          <td>
+            <span class="fw-medium">{{ item.student_name || 'Student' }}</span>
+          </td>
+          <td>
+            <span class="ct_custom_badge_status" 
+                  [ngStyle]="{
+                    'background-color': getStatusBadgeColor(item.status, item.status_label).bg,
+                    'color': getStatusBadgeColor(item.status, item.status_label).color
+                  }">
+              {{ (item.status_label || item.status || 'PENDING') | uppercase }}
+            </span>
+          </td>
+          <td>
+            <span class="fw-semibold">{{ getDisplayScore(item) }}</span>
+          </td>
+          <td>
+            <button class="btn text-nowrap" style="color: #FC800A; border-color: #FC800A; font-size: 14px; border-radius: 9px; padding: 6px 14px;" (click)="viewDetails(item.student_id)">
+              View Details
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="mt-4" style="border-top: 1px solid #E0C0AF4D;">
+  <div class="d-flex justify-content-between align-items-center text-muted flex-wrap gap-2" style="font-size: 14px; margin-bottom: 24px;">
+    <span class="ct_text_dark">Showing {{ startIndex }}-{{ endIndex }} of {{ totalCount }} submissions</span>
+    <div class="d-flex gap-2" *ngIf="totalPages > 1">
+      <button class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)"
+        style="width: 32px; height: 32px;">
+        <i class="fa-solid fa-angle-left"></i>
+      </button>
+
+      <button *ngFor="let page of totalPagesArray"
+        class="btn btn-sm d-flex align-items-center justify-content-center border-0"
+        [style.background-color]="currentPage === page ? '#9C5100' : 'white'"
+        [class.text-white]="currentPage === page"
+        [class.text-muted]="currentPage !== page"
+        [class.shadow-sm]="currentPage !== page"
+        (click)="goToPage(page)"
+        style="width: 32px; height: 32px;">
+        {{ page }}
+      </button>
+
+      <button class="btn btn-sm btn-outline-secondary d-flex align-items-center justify-content-center bg-white border-0 shadow-sm text-muted"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)"
+        style="width: 32px; height: 32px;">
+        <i class="fa-solid fa-angle-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h1 class="modal-title ct_fs_20 ct_fw_600 ct_ff_inter" id="staticBackdropLabel">Image Preview</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0 mx-3 mb-3" style="background-color: #f5f5f5; border-radius: 4px;">
+          <img [src]="imgUrl" class="w-100 object-fit-contain" style="height: 400px;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

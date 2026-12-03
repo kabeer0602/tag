@@ -1,0 +1,167 @@
+<div class="ct_px_28 profile-container pb-5 pt-3">
+
+  <!-- Header -->
+  <div class="mb-4 pt-2">
+    <h2 class="section-title mb-1">Parent Handbook</h2>
+    <p class="text-muted mb-0">Download and read important school policies, guidelines and information.</p>
+  </div>
+
+  <div class="row g-4 position-relative">
+
+    <!-- Loading overlay -->
+    <div *ngIf="isLoading"
+      class="position-absolute top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-start pt-5"
+      style="z-index: 10; background: rgba(255,255,255,0.7);">
+      <div class="spinner-border text-orange" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Error / Not Available State -->
+    <div class="col-xl-6 mx-auto" *ngIf="errorMessage && !isLoading">
+      <div
+        class="dashboard-card hb-card h-100 d-flex flex-column justify-content-center align-items-center text-center py-5">
+        <i class="fa-solid fa-circle-exclamation text-danger mb-3" style="font-size: 48px;"></i>
+        <h4 class="fw-bold mb-2">Not Available</h4>
+        <p class="text-muted mb-0">{{ errorMessage }}</p>
+      </div>
+    </div>
+
+    <!-- Unpaid State -->
+    <div class="col-xl-6 mx-auto" *ngIf="!isPaid && !isLoading && !errorMessage">
+      <div class="dashboard-card hb-card h-100 d-flex flex-column">
+
+        <div class="d-flex flex-column align-items-center text-center flex-grow-1">
+          <!-- Header -->
+          <div class="w-100 text-start mb-5">
+            <h5 class="fw-semibold mb-0 d-flex align-items-center gap-2 hb-header-text">
+              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M2 7V5C2 2.24042 4.24043 0 7 0C9.75957 0 12 2.24042 12 5V7C13.1046 7 14 7.89543 14 9V14C14 15.1038 13.1038 16 12 16H2C0.89617 16 0 15.1038 0 14V9C0 7.89617 0.89617 7 2 7ZM10 5V7H4V5C4 3.34425 5.34425 2 7 2C8.65574 2 10 3.34425 10 5Z"
+                  fill="#EF4444" />
+              </svg>
+              If Tuition Is Unpaid
+            </h5>
+          </div>
+
+          <!-- Graphic -->
+          <img src="assets/img/tution_lock.png" alt="">
+
+          <!-- Text content -->
+          <h3 class="fw-bold mb-2 hb-card-title">Handbook is Locked</h3>
+          <p class="text-muted mb-5 hb-card-subtitle">
+            Please pay your outstanding tuition fee to access the Parent Handbook.
+          </p>
+
+          <!-- Alert Box -->
+          <div class="w-100 text-start p-3 mb-4 rounded hb-unpaid-alert">
+            <div class="d-flex gap-3">
+              <i class="fa-regular fa-bell mt-1 hb-unpaid-alert-icon"></i>
+              <div>
+                <h6 class="mb-1 hb-unpaid-alert-title">Payment Reminder</h6>
+                <p class="mb-0 hb-unpaid-alert-text">
+                  Your tuition payment is overdue. Please complete the payment to unlock the Parent Handbook.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Button -->
+          <button type="button"
+            class="btn w-100 fw-bold text-white py-3 mt-4 hb-btn-orange d-flex justify-content-center align-items-center gap-2"
+            (click)="payTuition()" [disabled]="isPayingTuition || isLoading">
+            <span *ngIf="isPayingTuition" class="spinner-border spinner-border-sm" role="status"
+              aria-hidden="true"></span>
+            <i *ngIf="!isPayingTuition" class="fa-solid fa-credit-card me-1"></i>
+            {{ isPayingTuition ? 'Redirecting to Stripe...' : 'Pay Tuition Now' }}
+          </button>
+        </div>
+      </div>
+      <!-- Bottom Info Box -->
+      <!-- <div class="p-3 mt-3 rounded d-flex gap-3 align-items-center hb-info-box-blue">
+        <div
+          class="bg-white rounded-circle d-flex justify-content-center align-items-center shadow-sm hb-info-icon-circle-blue">
+          <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M1.6 5.6V4C1.6 1.79234 3.39234 0 5.6 0C7.80766 0 9.6 1.79234 9.6 4V5.6C10.4831 5.6 11.2 6.31694 11.2 7.2V11.2C11.2 12.0831 10.4831 12.8 9.6 12.8H1.6C0.716936 12.8 0 12.0831 0 11.2V7.2C0 6.31694 0.716936 5.6 1.6 5.6ZM8 4V5.6H3.2V4C3.2 2.6754 4.2754 1.6 5.6 1.6C6.9246 1.6 8 2.6754 8 4Z"
+              fill="#1E3A8A" />
+          </svg>
+        </div>
+        <ul class="mb-0 ps-3 hb-info-list-blue">
+          <li>The handbook remains locked.</li>
+          <li>Download access is unavailable.</li>
+        </ul>
+      </div> -->
+    </div>
+
+    <!-- Paid State -->
+    <div class="col-xl-6 mx-auto" *ngIf="isPaid && !isLoading && !errorMessage">
+      <div class="dashboard-card hb-card h-100 d-flex flex-column">
+
+        <div class="d-flex flex-column align-items-center text-center flex-grow-1">
+          <!-- Header -->
+          <div class="w-100 text-start mb-5">
+            <h5 class="fw-semibold mb-0 d-flex align-items-center gap-2 hb-header-text">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M8 16C12.4153 16 16 12.4153 16 8C16 3.58468 12.4153 0 8 0C3.58468 0 0 3.58468 0 8C0 12.4153 3.58468 16 8 16ZM11.707 6.707C12.086 6.31462 12.0806 5.69092 11.6948 5.30518C11.3091 4.91945 10.6854 4.91403 10.293 5.293L7 8.586L5.707 7.293C5.31462 6.91403 4.69092 6.91945 4.30518 7.30518C3.91945 7.69092 3.91403 8.31462 4.293 8.707L6.293 10.707C6.6835 11.0974 7.3165 11.0974 7.707 10.707L11.707 6.707Z"
+                  fill="#22C55E" />
+              </svg>
+              If Tuition Is Paid
+            </h5>
+          </div>
+
+          <!-- Graphic -->
+          <img src="assets/img/tution_paid.png" alt="">
+
+          <!-- Text content -->
+          <h3 class="fw-bold mb-2 hb-card-title">Handbook is Available</h3>
+          <p class="text-muted mb-5 hb-card-subtitle">
+            You can now download the Parent Handbook and read important information.
+          </p>
+
+          <!-- File Box -->
+          <div class="w-100 text-start p-3 mb-4 rounded d-flex justify-content-between align-items-center hb-file-box">
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <div class="rounded d-flex flex-column justify-content-center align-items-center hb-pdf-icon-box">
+                <i class="fa-solid fa-file-pdf mb-1 hb-pdf-icon"></i>
+                <span class="fw-bold hb-pdf-badge">{{ handbookInfo?.file_type?.includes('pdf') ? 'PDF' : 'DOC' }}</span>
+              </div>
+              <div>
+                <h6 class="mb-1 fw-bold hb-file-title">{{ handbookInfo?.title || 'Parent Handbook' }}</h6>
+                <p class="text-muted mb-0 hb-file-desc">
+                  {{ handbookInfo?.grade_level ? 'Grade Level: ' + handbookInfo?.grade_level :
+                  (handbookInfo?.description || 'School Policies, Guidelines and Important Information') }}
+                </p>
+              </div>
+            </div>
+            <!-- <div class="text-end text-muted">
+              <span class="d-block hb-file-meta text-nowrap">{{ handbookInfo?.file_type?.includes('pdf') ? 'PDF File' :
+                'Document' }}</span>
+              <span class="d-block hb-file-meta text-nowrap" *ngIf="handbookInfo?.file_size">{{ handbookInfo?.file_size
+                }}</span>
+            </div> -->
+          </div>
+
+          <!-- Button -->
+          <button class="btn w-100 fw-bold text-white py-3 hb-btn-green" (click)="downloadHandbook()"
+            [disabled]="!handbookInfo">
+            <i class="fa-solid fa-download me-2"></i> Download Handbook
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Info Box -->
+      <!-- <div class="p-3 mt-3 rounded d-flex gap-3 align-items-center hb-info-box-green">
+        <div class="bg-white rounded-circle d-flex justify-content-center align-items-center shadow-sm hb-info-icon-circle-blue">
+          <i class="fa-solid fa-circle-check hb-info-icon-green"></i>
+        </div>
+        <ul class="mb-0 ps-3 hb-info-list-green">
+          <li>The handbook becomes available.</li>
+          <li>Parents can download the Parent Handbook PDF.</li>
+        </ul>
+      </div> -->
+    </div>
+
+  </div>
+</div>

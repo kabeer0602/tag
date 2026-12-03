@@ -1,0 +1,325 @@
+/* Common CSS for Authentication and Role Selection pages */
+
+.auth-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FCF7EE;
+  min-height: calc(100vh - 160px);
+  padding: 100px 15px 70px 15px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 2;
+}
+
+.auth-card-container {
+  width: 100%;
+  position: relative;
+  z-index: 3;
+}
+
+.ct_auth_white_bg {
+  background-color: #ffffff;
+  padding: 36px 40px;
+  border-radius: 24px;
+  width: 100%;
+  box-shadow: 0 16px 45px rgba(23, 30, 69, 0.08);
+  border: 1px solid #EFEAE4;
+  position: relative;
+  z-index: 4;
+}
+
+.auth-page-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-title {
+  font-family: 'Rowdies', sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #171E45;
+  margin-bottom: 0.35rem;
+}
+
+.auth-subtitle {
+  font-family: 'Rowdies', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #4B5563;
+  line-height: 1.4;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+/* Role Switcher Tabs */
+.auth-role-switcher-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background-color: #F8F5EE;
+  padding: 6px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #EFE8DC;
+}
+
+.auth-role-switch-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #6B7280;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.auth-role-switch-btn:hover {
+  color: #FC800A;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-role-switch-btn.active {
+  background: linear-gradient(135deg, #FC800A 0%, #FFA048 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(252, 128, 10, 0.28);
+  font-weight: 700;
+}
+
+.auth-role-switch-btn.active i {
+  color: #ffffff;
+}
+
+@media (max-width: 575px) {
+  .auth-role-switcher-container {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+/* Form Controls & Inputs */
+.form-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.4rem;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.form-control-custom {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  color: #111827;
+  background-color: #FAFAFA;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.25s ease;
+}
+
+.form-control-custom::placeholder {
+  color: #9CA3AF;
+}
+
+.form-control-custom:focus {
+  border-color: #FC800A;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(252, 128, 10, 0.12);
+}
+
+.form-control-custom.is-invalid-custom {
+  border-color: #EF4444;
+  background-color: #FFFDFD;
+}
+
+.form-control-custom.is-invalid-custom:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.08);
+}
+
+/* Password Toggle Button */
+.password-toggle-btn {
+  position: absolute;
+  right: 18px;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #9CA3AF;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  color: #4B5563;
+}
+
+/* Error validation styling */
+.error-msg {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #EF4444;
+  margin-top: 0.4rem;
+  padding-left: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Alert Boxes */
+.custom-alert {
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 0.75rem 1rem;
+  border: none;
+}
+
+.spinner-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer elements */
+.auth-footer, .auth-card-footer {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: #4B5563;
+}
+
+.auth-link {
+  color: #FC800A;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+/* Primary Button Styling */
+.auth-btn-primary {
+  width: 100%;
+  height: 48px;
+  background-color: #FC800A;
+  color: #ffffff;
+  border: none;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(252, 128, 10, 0.25);
+}
+
+.auth-btn-primary:hover:not(:disabled) {
+  background-color: #E27208;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(252, 128, 10, 0.35);
+}
+
+.auth-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(252, 128, 10, 0.2);
+}
+
+.auth-btn-primary:disabled {
+  background-color: #FDBA74;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Responsive adjustments */
+@media (min-width: 1400px) {
+  .auth-wrapper {
+    padding: 110px 0 90px 0;
+  }
+}
+
+@media (max-width: 991px) {
+  .auth-wrapper {
+    padding: 80px 15px 50px 15px;
+  }
+
+  .ct_auth_white_bg {
+    padding: 30px 28px;
+  }
+
+  .auth-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .auth-wrapper {
+    padding: 60px 10px 40px 10px;
+  }
+
+  .ct_auth_white_bg {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .auth-title {
+    font-size: 22px;
+  }
+
+  .auth-subtitle {
+    font-size: 13px;
+  }
+
+  .auth-page-header {
+    margin-bottom: 18px;
+  }
+
+  .auth-role-switcher-container {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .auth-wrapper {
+    padding: 40px 10px 30px 10px;
+  }
+
+  .ct_auth_white_bg {
+    padding: 20px 14px;
+  }
+
+  .auth-title {
+    font-size: 20px;
+  }
+
+  .auth-subtitle {
+    font-size: 12.5px;
+  }
+}

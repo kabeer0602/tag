@@ -1,0 +1,236 @@
+<div class="ct_px_28 profile-container pb-5 pt-4">
+
+  <!-- Child Switcher (when multiple children exist) -->
+  <div *ngIf="linkedChildren.length > 1" class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+    <span class="text-muted small fw-semibold me-1">Select Child:</span>
+    <button *ngFor="let child of linkedChildren" 
+            type="button" 
+            class="btn btn-sm rounded-pill px-3 py-1 fw-medium transition-all"
+            [class.btn-warning]="isChildSelected(child)"
+            [class.text-white]="isChildSelected(child)"
+            [class.btn-light]="!isChildSelected(child)"
+            [class.border]="!isChildSelected(child)"
+            (click)="onSelectChild(child)">
+      <img [src]="getProfileImageUrl(child.profile_image)" alt="{{ child.name }}" class="rounded-circle me-1" style="width: 20px; height: 20px; object-fit: cover;">
+      {{ child.name }} <span *ngIf="child.grade_level" class="opacity-75">({{ child.grade_level }})</span>
+    </button>
+  </div>
+  
+  <!-- Top Banner -->
+  <div class="dashboard-banner ct_mb_30 p-4 p-lg-5 text-white position-relative overflow-hidden dash-banner">
+    <div class="d-flex align-items-center gap-3 mb-4 position-relative z-1">
+      <div class="avatar-sm overflow-hidden rounded-circle dash-avatar-wrapper shadow-sm">
+        <img [src]="getProfileImageUrl(selectedStudent?.profile_image)" [alt]="selectedStudent?.name || 'Student'" class="w-100 h-100 object-fit-cover" onerror="this.src='assets/img/chat_user_2.png'" />
+      </div>
+      <div>
+        <h3 class="mb-0 fw-normal fs-5">{{ selectedStudent?.name || 'Fatima Ahmed' }}</h3>
+        <span *ngIf="selectedStudent?.grade_level" class="badge bg-white bg-opacity-25 text-white rounded-pill px-2 py-1 mt-1 small">{{ selectedStudent?.grade_level }}</span>
+      </div>
+    </div>
+    
+    <div class="row align-items-end position-relative z-1">
+      <div class="col-md-8 mb-4 mb-md-0">
+        <h2 class="mb-2 fw-semibold dash-banner-title">Weekly Progress</h2>
+        <div class="progress mb-2 bg-white dash-progress-track">
+          <div class="progress-bar dash-progress-bar" role="progressbar" [style.width.%]="progressPercentage" [attr.aria-valuenow]="progressPercentage" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <div class="d-flex justify-content-between dash-progress-text">
+          <span>You've Completed {{ progressPercentage }}% Of This Week's Tasks.</span>
+          <span class="text-nowrap">{{ progressPercentage >= 100 ? 'Great job!' : 'Keep going!' }}</span>
+        </div>
+      </div>
+      <div class="col-md-4 ps-md-5">
+        <div class="d-inline-block text-start text-md-start">
+          <h2 class="mb-0 fw-bold dash-score-value">{{ weeklyProgress.current_score }}/{{ weeklyProgress.scale_max }}</h2>
+          <span class="fs-5 text-white-50">Scores</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards Row -->
+  <div class="row gy-4 ct_mb_30">
+    <!-- Card 1: Outstanding Balance -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card h-100 dash-card-purple dash-card-borderless">
+        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded dash-icon-wrapper-purple">
+          <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 13V15V1V13ZM1.616 16C1.168 16 0.786667 15.8427 0.472 15.528C0.157333 15.2133 0 14.8323 0 14.385V1.615C0 1.16833 0.157333 0.787333 0.472 0.472C0.786667 0.157333 1.168 0 1.616 0H14.385C14.8317 0 15.2127 0.157333 15.528 0.472C15.8427 0.786667 16 1.168 16 1.616V4.558H15V1.616C15 1.436 14.9423 1.28833 14.827 1.173C14.7117 1.05767 14.5643 1 14.385 1H1.615C1.43567 1 1.28833 1.05767 1.173 1.173C1.05767 1.28833 1 1.436 1 1.616V14.385C1 14.5643 1.05767 1.7117 1.173 14.827C1.28833 14.9423 1.436 15 1.616 15H14.385C14.5643 15 14.7117 14.9423 14.827 14.827C14.9423 14.7117 15 14.5643 15 14.385V11.442H16V14.385C16 14.8317 15.8427 15.2127 15.528 15.528C15.2133 15.8427 14.8323 16 14.385 16H1.616ZM9.616 12C9.168 12 8.78667 11.8427 8.472 11.528C8.15733 11.2133 8 10.8323 8 10.385V5.615C8 5.16833 8.15733 4.78733 8.472 4.472C8.78667 4.15733 9.168 4 9.616 4H15.385C15.8317 4 16.2127 4.15733 16.528 4.472C16.8427 4.78667 17 5.168 17 5.616V10.385C17 10.8317 16.8427 11.2127 16.528 11.528C16.2133 11.8427 15.8323 12 15.385 12H9.616ZM15.385 11C15.5643 11 15.7117 10.9423 15.827 10.827C15.9423 10.7117 16 10.5643 16 10.385V5.615C16 5.43567 15.9423 5.28833 15.827 5.173C15.7117 5.05767 15.5643 5 15.385 5H9.615C9.43567 5 9.28833 5.05767 9.173 5.173C9.05767 5.28833 9 5.436 9 5.616V10.385C9 10.5643 9.05767 10.7117 9.173 10.827C9.28833 10.9423 9.436 11 9.616 11H15.385ZM13.063 9.063C13.3543 8.771 13.5 8.41667 13.5 8C13.5 7.58333 13.3543 7.22933 13.063 6.938C12.7717 6.64667 12.4173 6.50067 12 6.5C11.5827 6.49933 11.2287 6.64533 10.938 6.938C10.6473 7.23067 10.5013 7.58467 10.5 8C10.4987 8.41533 10.6447 8.76967 10.938 9.063C11.2313 9.35633 11.5853 9.502 12 9.5C12.4147 9.498 12.769 9.35233 13.063 9.063Z" fill="#725CFF"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 fw-bold dash-stat-value">{{ stats.outstanding_balance }}</h3>
+        <p class="mb-0 text-muted dash-stat-label">Outstanding Tuition Balance</p>
+      </div>
+    </div>
+
+    <!-- Card 2: Total Assignments -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card h-100 dash-card-blue dash-card-borderless">
+        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded dash-icon-wrapper-blue">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.83333 11.6663H14.1667M5.83333 9.16634H14.1667M5.83333 14.1663H10.8333M13.3333 2.49967V4.33301C13.3333 4.50982 13.2631 4.67939 13.1381 4.80441C13.013 4.92944 12.8435 4.99967 12.6667 4.99967H7.33333C7.15652 4.99967 6.98695 4.92944 6.86193 4.80441C6.7369 4.67939 6.66667 4.50982 6.66667 4.33301V2.49967M8.33333 2.49967C8.33333 2.05765 8.50893 1.63372 8.82149 1.32116C9.13405 1.0086 9.55797 0.833008 10 0.833008C10.442 0.833008 10.866 1.0086 11.1785 1.32116C11.4911 1.63372 11.6667 2.05765 11.6667 2.49967M4.5 2.49967H15.5C16.0304 2.49967 16.5391 2.71039 16.9142 3.08546C17.2893 3.46053 17.5 3.96924 17.5 4.49967V17.1663C17.5 17.6968 17.2893 18.2055 16.9142 18.5806C16.5391 18.9556 16.0304 19.1663 15.5 19.1663H4.5C4.23736 19.1663 3.97728 19.1146 3.73463 19.0141C3.49198 18.9136 3.2715 18.7663 3.08579 18.5806C2.71071 18.2055 2.5 17.6968 2.5 17.1663V4.49967C2.5 4.23703 2.55173 3.97696 2.65224 3.73431C2.75275 3.49166 2.90007 3.27118 3.08579 3.08546C3.46086 2.71039 3.96957 2.49967 4.5 2.49967Z" stroke="#4DA8CC" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 fw-bold dash-stat-value">{{ stats.total_assignments }}</h3>
+        <p class="mb-0 text-muted dash-stat-label">Total Assignments</p>
+      </div>
+    </div>
+
+    <!-- Card 3: Completed Assignments -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card h-100 dash-card-green dash-card-borderless">
+        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded dash-icon-wrapper-green">
+          <svg width="15" height="17" viewBox="0 0 15 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8.09417 13.0942C8.25361 12.9342 8.33333 12.7361 8.33333 12.5C8.33333 12.2639 8.25333 12.0661 8.09333 11.9067C7.93333 11.7472 7.73556 11.6672 7.5 11.6667C7.26444 11.6661 7.06667 11.7461 6.90667 11.9067C6.74667 12.0672 6.66667 12.265 6.66667 12.5C6.66667 12.735 6.74667 12.9331 6.90667 13.0942C7.06667 13.2553 7.26444 13.335 7.5 13.3333C7.73556 13.3317 7.93361 13.2525 8.09417 13.0942ZM8.09417 9.76C8.25361 9.60056 8.33333 9.40278 8.33333 9.16667V5.83333C8.33333 5.59722 8.25333 5.39944 8.09333 5.24C7.93333 5.08056 7.73556 5.00056 7.5 5C7.26444 4.99944 7.06667 5.07944 6.90667 5.24C6.74667 5.40056 6.66667 5.59833 6.66667 5.83333V9.16667C6.66667 9.40278 6.74667 9.60083 6.90667 9.76083C7.06667 9.92083 7.26444 10.0006 7.5 10C7.73556 9.99944 7.93361 9.91944 8.09417 9.76ZM1.66667 16.6667C1.20833 16.6667 0.816111 16.5036 0.49 16.1775C0.163889 15.8514 0.000555556 15.4589 0 15V3.33333C0 2.875 0.163333 2.48278 0.49 2.15667C0.816667 1.83056 1.20889 1.66722 1.66667 1.66667H5.16667C5.34722 1.16667 5.64944 0.763889 6.07333 0.458333C6.49722 0.152778 6.97278 0 7.5 0C8.02722 0 8.50306 0.152778 8.9275 0.458333C9.35194 0.763889 9.65389 1.16667 9.83333 1.66667H13.3333C13.7917 1.66667 14.1842 1.83 14.5108 2.15667C14.8375 2.48333 15.0006 2.87556 15 3.33333V15C15 15.4583 14.8369 15.8508 14.5108 16.1775C14.1847 16.5042 13.7922 16.6672 13.3333 16.6667H1.66667ZM1.66667 15H13.3333V3.33333H1.66667V15ZM7.94833 2.53167C8.06611 2.41333 8.125 2.26389 8.125 2.08333C8.125 1.90278 8.06583 1.75361 7.9475 1.63583C7.82917 1.51806 7.68 1.45889 7.5 1.45833C7.32 1.45778 7.17083 1.51694 7.0525 1.63583C6.93417 1.75472 6.875 1.90389 6.875 2.08333C6.875 2.26278 6.93417 2.41222 7.0525 2.53167C7.17083 2.65111 7.32 2.71 7.5 2.70833C7.68 2.70667 7.82944 2.64833 7.94833 2.53167Z" fill="#90D84D"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 fw-bold dash-stat-value">{{ stats.completed_assignments }}</h3>
+        <p class="mb-0 text-muted dash-stat-label">Completed Assignments</p>
+      </div>
+    </div>
+
+    <!-- Card 4: Pending Assignments -->
+    <div class="col-xl-3 col-md-6">
+      <div class="dashboard-card h-100 dash-card-orange dash-card-borderless">
+        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded dash-icon-wrapper-orange">
+          <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2.29167 0.625H1.45833C1.23732 0.625 1.02536 0.712797 0.869078 0.869078C0.712797 1.02536 0.625 1.23732 0.625 1.45833V13.125L1.875 15.625L3.125 13.125V1.45833C3.125 1.23732 3.0372 1.02536 2.88092 0.869078C2.72464 0.712797 2.51268 0.625 2.29167 0.625Z" stroke="#FF9228" stroke-width="1.25" stroke-linejoin="round"/>
+            <path d="M16.4583 8.12583V4.7925C16.4583 2.8275 16.4583 1.84583 15.8483 1.235C15.2375 0.625 14.2558 0.625 12.2917 0.625H9.79167C7.8275 0.625 6.845 0.625 6.235 1.235C5.625 1.84583 5.625 2.8275 5.625 4.7925V11.4592C5.625 13.4242 5.625 14.4067 6.235 15.0175C6.75167 15.5342 7.53583 15.6125 8.95833 15.625M8.95833 3.95833H13.125M8.95833 7.29167H13.125" stroke="#FF9228" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.625 13.958C10.625 13.958 11.875 14.3747 12.7083 15.6247C12.7083 15.6247 13.9583 12.2913 17.2917 10.6247M0.625 3.95801H3.125" stroke="#FF9228" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 class="mb-1 fw-bold dash-stat-value">{{ stats.pending_assignments }}</h3>
+        <p class="mb-0 text-muted dash-stat-label">Pending Assignments</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Section -->
+  <div class="row g-4">
+    
+    <!-- Recent Assignments -->
+    <div class="col-xxl-7 col-xl-6 col-lg-12">
+      <div class="dashboard-card h-100 dash-card-shadow">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h4 class="mb-0 ct_fs_16 ct_fw_500 ct_text_dark dash-section-title">Recent Assignments</h4>
+          <a routerLink="/parent/assignments" class="text-decoration-none ct_fw_500 dash-link-orange">View All</a>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="table align-middle dash-table">
+            <thead>
+              <tr>
+                <th class="text-uppercase text-muted border-0 fw-medium pb-3 dash-table-th">Book</th>
+                <th class="text-uppercase text-muted border-0 fw-medium pb-3 dash-table-th">SUBJECT AREA</th>
+                <th class="text-uppercase text-muted border-0 fw-medium pb-3 dash-table-th">SCORE</th>
+                <th class="text-uppercase text-muted border-0 fw-medium pb-3 text-end dash-table-th">STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let assignment of recentAssignments; let i = index">
+                <td class="border-0 py-3" [class.border-top]="i > 0" [class.dash-table-border-top]="i > 0">
+                  <div class="d-flex align-items-center gap-3">
+                    <img [src]="getBookCover(assignment, i)" alt="{{ assignment.book }}" class="dash-book-cover" />
+                    <span class="fw-semibold dash-table-td-text">{{ assignment.book }}</span>
+                  </div>
+                </td>
+                <td class="border-0 py-3 fw-semibold dash-table-td-text text-capitalize" [class.border-top]="i > 0" [class.dash-table-border-top]="i > 0">
+                  {{ assignment.subject_area }}
+                </td>
+                <td class="border-0 py-3 fw-semibold dash-table-td-score" [class.border-top]="i > 0" [class.dash-table-border-top]="i > 0">
+                  {{ assignment.score || (assignment.total_points ? assignment.total_points + ' pts' : '--') }}
+                </td>
+                <td class="border-0 py-3 text-end" [class.border-top]="i > 0" [class.dash-table-border-top]="i > 0">
+                  <span class="badge text-capitalize" [ngClass]="getStatusClass(assignment.status)">
+                    {{ assignment.status }}
+                  </span>
+                </td>
+              </tr>
+
+              <tr *ngIf="recentAssignments.length === 0">
+                <td colspan="4" class="text-center py-4 text-muted">
+                  No recent assignments available.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="col-xxl-3 col-xl-3 col-lg-6">
+      <div class="dashboard-card p-4 h-100 d-flex flex-column dash-card-shadow">
+        <h4 class="mb-4 fw-semibold dash-section-title">Upcoming Events</h4>
+        
+        <div class="flex-grow-1">
+          <div *ngFor="let event of upcomingEvents" class="d-flex gap-3 mb-4">
+            <div class="icon-box fs-4 mt-1 dash-event-icon-box">
+              <i class="fa-solid" [ngClass]="getEventIcon(event)"></i>
+            </div>
+            <div>
+              <h5 class="mb-1 fw-semibold dash-event-title">{{ event.title }}</h5>
+              <span class="text-muted d-block dash-event-meta">{{ formatEventDate(event) }}</span>
+            </div>
+          </div>
+
+          <div *ngIf="upcomingEvents.length === 0" class="text-center py-4 text-muted">
+            No upcoming events.
+          </div>
+        </div>
+
+        <a routerLink="/parent/calendar" class="text-decoration-none fw-medium mt-3 d-inline-block dash-link-orange">
+          View Full Calendar <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Quick Actions & Amount Due -->
+    <div class="col-xxl-2 col-xl-3 col-lg-6 d-flex flex-column gap-4">
+      
+      <!-- Quick Actions -->
+      <div class="dashboard-card p-4 dash-card-shadow">
+        <h4 class="mb-4 fw-semibold dash-quick-title">Quick Actions</h4>
+        
+        <a routerLink="/parent/payments" class="d-flex align-items-center gap-3 mb-3 text-decoration-none text-dark">
+          <div class="rounded-circle d-flex justify-content-center align-items-center dash-quick-icon-bg">
+            <i class="fa-solid fa-credit-card text-muted dash-quick-icon"></i>
+          </div>
+          <span class="dash-quick-text">Pay Tuition</span>
+        </a>
+        
+        <a routerLink="/parent/handbook" class="d-flex align-items-center gap-3 mb-3 text-decoration-none text-dark">
+          <div class="rounded-circle d-flex justify-content-center align-items-center dash-quick-icon-bg">
+            <i class="fa-solid fa-book-open text-muted dash-quick-icon"></i>
+          </div>
+          <span class="dash-quick-text">Parent Handbook</span>
+        </a>
+        
+        <a routerLink="/parent/support" class="d-flex align-items-center gap-3 text-decoration-none text-dark">
+          <div class="rounded-circle d-flex justify-content-center align-items-center dash-quick-icon-bg">
+            <i class="fa-regular fa-comment-dots text-muted dash-quick-icon"></i>
+          </div>
+          <span class="dash-quick-text">Contact Support</span>
+        </a>
+      </div>
+
+      <!-- Amount Due -->
+      <div class="dashboard-card dash-card-shadow">
+        <h4 class="mb-3 fw-bold text-uppercase dash-amount-label">AMOUNT DUE</h4>
+        <h2 class="mb-4 fw-bold dash-amount-value">
+          {{ stats.outstanding_balance }}
+        </h2>
+        <button type="button" 
+                class="btn portal-btn portal-btn-primary w-100 text-center py-2 fs-6 text-nowrap d-flex align-items-center justify-content-center gap-2"
+                [disabled]="isPaying || stats.outstanding_balance_usd === 0"
+                (click)="payTuitionNow()">
+          <span *ngIf="isPaying" class="spinner-border spinner-border-sm" role="status"></span>
+          <i *ngIf="!isPaying" class="fa-solid fa-credit-card"></i>
+          {{ isPaying ? 'Processing...' : (stats.outstanding_balance_usd === 0 ? 'Paid in Full' : 'Pay Now') }}
+        </button>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
